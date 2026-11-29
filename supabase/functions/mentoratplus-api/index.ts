@@ -94,7 +94,7 @@ Deno.serve(async req => {
       const {error}=await admin.from("profiles").update(profileUpdate).eq("id",owner);if(error)throw error;
       const nextProfile={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,role:profile.role,...(body.customInstitution?.trim()?{customInstitution:body.customInstitution.trim()}: {})};
       const {data,error:spaceError}=await admin.from("learning_spaces").upsert({user_id:owner,profile:nextProfile},{onConflict:"user_id"}).select("*").single();if(spaceError)throw spaceError;
-      return json({...space,owner,profile:nextProfile});
+      return json({...data,owner,profile:nextProfile});
     }
     if(path==="/api/learning"&&method==="PATCH"){
       if(!careerIds.includes(body.career))return json({error:"Choisissez un métier proposé."},400);
