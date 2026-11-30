@@ -7,6 +7,7 @@ const BUCKET='mentoratplus-files';
 const MAX_FILE=8*1024*1024;
 const ACCEPTED=new Set(['pdf','doc','docx','txt','md','rtf','ppt','pptx','xls','xlsx','csv','png','jpg','jpeg','webp','gif']);
 const extension=name=>(name.split('.').pop()||'').toLowerCase();
+const MIME={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain',md:'text/markdown',rtf:'application/rtf',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif'};
 const uniqueId=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2,10);
 const friendlyError=e=>e?.message||'Une erreur est survenue. Réessayez.';
 
@@ -105,7 +106,7 @@ export default function Assistant(){
    for(const file of files){
     const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100)||('document.'+extension(file.name));
     const path=user.id+'/chat/'+uniqueId()+'/'+safeName;
-    const mime=file.type||'application/octet-stream';
+    const mime=file.type||MIME[extension(file.name)]||'application/octet-stream';
     const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:mime,upsert:false});
     if(uploadError)throw new Error('Impossible d’envoyer '+file.name+' : '+uploadError.message);
     uploaded.push(path);attachments.push({path,name:file.name,mimeType:mime});
