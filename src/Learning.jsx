@@ -27,7 +27,7 @@ export default function Learning({page,navigate}){
   setError('');
   try{
    if(ext==='txt'){
-    const text=await file.text();
+    const text=typeof file.text==='function'?await file.text():await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('Impossible de lire le fichier TXT.'));reader.readAsText(file,'UTF-8');});
     if(text.trim().length<30)throw Error('Le fichier doit contenir au moins 30 caractères.');
     if(text.length>24000)throw Error('Un fichier TXT est limité à 24 000 caractères.');
     if(courseFile?.path)await supabase.storage.from(FILE_BUCKET).remove([courseFile.path]);
