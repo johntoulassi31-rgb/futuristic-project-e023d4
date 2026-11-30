@@ -480,7 +480,7 @@ export const togoAcademicCatalog = {
       ]}
     ]
   },
-  "UCAO-UUT": {
+  "Université Catholique de l’Afrique de l’Ouest – Unité universitaire du Togo (UCAO-UUT)": {
     year:"2025-2026",
     sourceUrl:"https://ucao-uut.tg/formation-recherche/formations/",
     coverageNote:"Parcours relevés sur le site officiel de l'UCAO-UUT. Les maquettes détaillées d'unités d'enseignement ne sont pas reproduites lorsque la page publique ne les expose pas.",
