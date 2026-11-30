@@ -85,7 +85,8 @@ export default function LearningProfile({profile,onSaved}){
     <p><a href={selectedProgram.sourceUrl||togoAcademicCatalog[form.institution]?.sourceUrl} target="_blank" rel="noreferrer">Consulter la source académique officielle</a></p>
    </div>}
 
-   {!hasOfficialUnits&&<div className="profile-subjects"><span><BookOpen size={15}/> {selectedProgram?'Matières indicatives du domaine':'Matières associées au domaine'}</span><div>{field.subjects.map(subject=><small key={subject}>{subject}</small>)}</div>{selectedProgram&&<p>Ces matières donnent un aperçu général du domaine ; elles ne remplacent pas la maquette pédagogique officielle de votre parcours.</p>}</div>}
+   {form.country==='TG'&&!hasDetailedCatalog&&<div className="profile-subjects"><span><BookOpen size={15}/> Catalogue institutionnel à compléter</span><p>Cette structure figure dans la liste ministérielle consultée, mais Mentoratplus ne dispose pas encore d'une maquette publique vérifiée pour ses filières et unités d'enseignement. Les matières ci-dessous sont des repères généraux, pas un programme officiel de cet établissement.</p></div>}
+   {!hasOfficialUnits&&<div className="profile-subjects"><span><BookOpen size={15}/> Matières indicatives du domaine</span><div>{field.subjects.map(subject=><small key={subject}>{subject}</small>)}</div><p>Ces matières donnent un aperçu général. Elles ne remplacent pas la maquette pédagogique officielle de votre parcours et doivent être recoupées avec votre établissement.</p></div>}
 
    {error&&<p className="form-error" role="alert">{error}</p>}{success&&<p className="learn-success" role="status">{success}</p>}
    <button className="primary" disabled={busy||(useCustomInstitution&&!form.customInstitution?.trim())}><Save size={16}/>{busy?'Enregistrement…':'Enregistrer mon parcours'} <Sparkles size={15}/></button>
