@@ -80,7 +80,7 @@ function extractDocxText(bytes:Uint8Array):Promise<string> {
           xmlBytes=new Uint8Array(await new Response(stream).arrayBuffer());
         }else throw new Error("Compression de document Word non prise en charge.");
         const xml=decoder.decode(xmlBytes);
-        return xml.replace(/<w:tab\\b[^>]*\\/>/g,"\\t").replace(/<w:br\\b[^>]*\\/>/g,"\\n").replace(/<\\/w:p>/g,"\\n").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&").replace(/&#(\\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/[ \\t]+/g," ").replace(/\\n{3,}/g,"\\n\\n").trim();
+        return xml.replace(/<w:tab[^>]*>/g,"\t").replace(/<w:br[^>]*>/g,"\n").split("</w:p>").join("\n").replace(/<[^>]+>/g,"").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;",'"').replaceAll("&apos;","'").replaceAll("&amp;","&").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
       }
       cursor+=46+nameLength+extraLength+commentLength;
     }
