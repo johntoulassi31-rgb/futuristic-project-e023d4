@@ -175,7 +175,7 @@ Deno.serve(async req => {
         }));
         return json({id:conversation.id,title:conversation.title,messages});
       }
-      const paths=(conversation.messages||[]).flatMap((message:any)=>(message.attachments||[]).map((file:any)=>file.path).filter((filePath:string)=>typeof filePath==="string"&&filePath.startsWith(owner+"/chat/")));
+      const paths:string[]=(conversation.messages||[]).flatMap((message:any)=>(message.attachments||[]).map((file:any)=>file.path).filter((filePath:unknown):filePath is string=>typeof filePath==="string"&&filePath.startsWith(owner+"/chat/"))) as string[];
       if(paths.length){
         const {error:storageError}=await admin.storage.from(FILE_BUCKET).remove([...new Set(paths)]);
         if(storageError)console.warn("assistant attachment cleanup",storageError.message);
