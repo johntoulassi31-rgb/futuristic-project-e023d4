@@ -53,7 +53,9 @@ Deno.serve(async req => {
     const method=String(input.method||"GET").toUpperCase();
     const body=input.body||{};
     const owner=user.id;
-    const academicContext={country:profile.country||"TG",institution:profile.custom_institution||profile.institution||"Université de Lomé",field:profile.field||"Non précisée",level:profile.level||"Non précisé",role:profile.role||"student"};
+    const {data:learningProfileData}=await admin.from("learning_spaces").select("profile").eq("user_id",owner).maybeSingle();
+    const savedLearningProfile=learningProfileData?.profile||{};
+    const academicContext={country:profile.country||"TG",institution:profile.custom_institution||profile.institution||"Université de Lomé",field:profile.field||"Non précisée",faculty:savedLearningProfile.facultyName||"Non précisée",program:savedLearningProfile.programName||"Non précisée",programGrade:savedLearningProfile.programGrade||"Non précisé",level:profile.level||"Non précisé",role:profile.role||"student"};
 
     if (path==="/api/projects" && method==="GET") {
       const {data,error}=await admin.from("projects").select("*").eq("owner",owner).order("created_at",{ascending:false}).limit(100);
@@ -87,12 +89,15 @@ Deno.serve(async req => {
     }
     if(path==="/api/learning/profile"&&method==="PATCH"){
       const allowedCountries=["TG","BJ","CI","SN","FR","OTHER"];
-      const fields=["gestion-marketing","droit-science-politique","sante-medecine","sciences-vie-terre","sciences-physiques-mathematiques","informatique-numerique","lettres-langues","sciences-humaines-sociales","ingenierie","arts-design","agronomie","education"];
-      const levels=["bts-dut","licence-1","licence-2","licence-3","master-1","master-2","doctorat","formation-professionnelle","enseignant"];
+      const fields=["gestion-marketing","droit-science-politique","droit-sciences-politiques","sante-medecine","sciences-vie-terre","sciences-physiques-mathematiques","sciences-physiques","informatique-numerique","lettres-langues","sciences-humaines-sociales","sciences-humaines","ingenierie","arts-design","agronomie","education"];
+      const levels=["bts","bts-dut","licence-1","licence-2","licence-3","master-1","master-2","doctorat","formation-pro","formation-professionnelle","enseignant"];
       if(!allowedCountries.includes(body.country)||!fields.includes(body.field)||!levels.includes(body.level)||typeof body.institution!=="string"||!body.institution.trim()||body.institution.length>180)return json({error:"Vérifiez le pays, l'établissement, la filière et le niveau."},400);
-      const profileUpdate={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,custom_institution:body.customInstitution?.trim()||null,updated_at:new Date().toISOString()};
+      const optionalText=value=>typeof value==="string"?value.trim().slice(0,180):"";
+      const faculty=optionalText(body.faculty),facultyName=optionalText(body.facultyName),program=optionalText(body.program),programName=optionalText(body.programName),programGrade=optionalText(body.programGrade);
+      const customInstitution=optionalText(body.customInstitution);
+      const profileUpdate={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,custom_institution:customInstitution||null,updated_at:new Date().toISOString()};
       const {error}=await admin.from("profiles").update(profileUpdate).eq("id",owner);if(error)throw error;
-      const nextProfile={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,role:profile.role,...(body.customInstitution?.trim()?{customInstitution:body.customInstitution.trim()}: {})};
+      const nextProfile={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,role:profile.role,faculty,facultyName,program,programName,programGrade,...(customInstitution?{customInstitution}: {})};
       const {data,error:spaceError}=await admin.from("learning_spaces").upsert({user_id:owner,profile:nextProfile},{onConflict:"user_id"}).select("*").single();if(spaceError)throw spaceError;
       return json({...data,owner,profile:nextProfile});
     }
