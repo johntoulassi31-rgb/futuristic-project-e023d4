@@ -314,7 +314,18 @@ Deno.serve(async req => {
 
     if(path==="/api/courses"&&method==="POST"){
       if(typeof body.title!=="string"||!body.title.trim()||body.title.length>180||typeof body.content!=="string"||body.content.trim().length<30||body.content.length>24000)return json({error:"Indiquez un titre et un cours de 30 à 24 000 caractères."},400);
-      const {data,error}=await admin.from("courses").insert({user_id:owner,title:body.title.trim(),content:body.content.trim()}).select("*").single();if(error)throw error;return json(safeCourse(data),201);
+      let sourceFilePath:string|null=null,sourceFileName:string|null=null,sourceFileMime:string|null=null;
+      if(body.sourceFile){
+        const source=body.sourceFile;
+        if(typeof source.path!=="string"||!source.path.startsWith(owner+"/courses/")||typeof source.name!=="string"||source.name.length>180)return json({error:"Document de cours invalide."},400);
+        const ext=source.name.split(".").pop()?.toLowerCase()||"";
+        if(!["pdf","doc","docx"].includes(ext))return json({error:"Seuls les PDF et les documents Word sont acceptés comme pièces jointes."},400);
+        const stored=await getStoredInput(admin,owner,source.path);
+        if(stored.size>FILE_LIMIT) return json({error:"Le document dépasse la limite de 8 Mo."},400);
+        sourceFilePath=source.path;sourceFileName=source.name;sourceFileMime=fileMimeByExtension[ext];
+      }
+      const {data,error}=await admin.from("courses").insert({user_id:owner,title:body.title.trim(),content:body.content.trim(),source_file_path:sourceFilePath,source_file_name:sourceFileName,source_file_mime:sourceFileMime}).select("*").single();
+      if(error)throw error;return json(safeCourse(data),201);
     }
     const courseMatch=path.match(/^\/api\/courses\/([^/]+)\/(explain|quiz|question|submit)$/);
     if(courseMatch&&method==="POST"){
@@ -329,7 +340,8 @@ Deno.serve(async req => {
       }
       if(action==="question"&&(typeof body.question!=="string"||!body.question.trim()||body.question.length>1500))return json({error:"Posez une question de 1 à 1 500 caractères."},400);
       const instruction=action==="quiz"?"Retourne {quiz:[...]} : cinq QCM sur le cours. Chaque objet a question, options (4 textes), answer (index 0 à 3), explanation. Une seule bonne réponse.":"Retourne {text}. "+(action==="explain"?"Explique simplement le cours avec un exemple concret et les points à retenir. Maximum 600 mots.":"Réponds à la question en t'appuyant sur le cours ; si le cours est insuffisant, précise-le. Maximum 350 mots.");
-      const result=await ai(mentorSystem+" "+instruction,{academicContext,course:course.content,question:action==="question"?body.question:undefined},5000);
+      const aiData={academicContext,course:course.content,question:action==="question"?body.question:undefined};
+      const result=course.source_file_path?await storedFileAI(admin,owner,course.source_file_path,mentorSystem+" "+instruction,aiData,5000):await ai(mentorSystem+" "+instruction,aiData,5000);
       if(action==="quiz"){
         if(!Array.isArray(result.quiz)||result.quiz.length!==5||result.quiz.some((q: any)=>typeof q.question!=="string"||!Array.isArray(q.options)||q.options.length!==4||q.options.some((x: any)=>typeof x!=="string")||!Number.isInteger(q.answer)||q.answer<0||q.answer>3||typeof q.explanation!=="string"))throw new Error("Quiz IA invalide.");
         const {data,error:updateError}=await admin.from("courses").update({quiz:result.quiz,attempts:[]}).eq("id",id).eq("user_id",owner).select("*").single();if(updateError)throw updateError;return json(safeCourse(data));
