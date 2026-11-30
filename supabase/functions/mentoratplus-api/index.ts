@@ -1,5 +1,4 @@
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
-import mammoth from "npm:mammoth@1.9.1";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -47,6 +46,48 @@ function base64FromBytes(bytes: Uint8Array): string {
   }
   return btoa(binary);
 }
+function extractDocxText(bytes:Uint8Array):Promise<string> {
+  return (async()=>{
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    const decoder=new TextDecoder("utf-8");
+    const searchStart=Math.max(0,bytes.length-65557);
+    let eocd=-1;
+    for(let i=bytes.length-22;i>=searchStart;i--){
+      if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+    }
+    if(eocd<0)throw new Error("Document Word invalide ou endommagé.");
+    const entries=view.getUint16(eocd+10,true);
+    let cursor=view.getUint32(eocd+16,true);
+    for(let i=0;i<entries;i++){
+      if(view.getUint32(cursor,true)!==0x02014b50)throw new Error("Structure du document Word invalide.");
+      const method=view.getUint16(cursor+10,true);
+      const compressedSize=view.getUint32(cursor+20,true);
+      const nameLength=view.getUint16(cursor+28,true);
+      const extraLength=view.getUint16(cursor+30,true);
+      const commentLength=view.getUint16(cursor+32,true);
+      const localOffset=view.getUint32(cursor+42,true);
+      const name=decoder.decode(bytes.subarray(cursor+46,cursor+46+nameLength));
+      if(name==="word/document.xml"){
+        if(view.getUint32(localOffset,true)!==0x04034b50)throw new Error("Contenu du document Word invalide.");
+        const localNameLength=view.getUint16(localOffset+26,true);
+        const localExtraLength=view.getUint16(localOffset+28,true);
+        const dataStart=localOffset+30+localNameLength+localExtraLength;
+        const compressed=bytes.slice(dataStart,dataStart+compressedSize);
+        let xmlBytes:Uint8Array;
+        if(method===0)xmlBytes=compressed;
+        else if(method===8){
+          const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+          xmlBytes=new Uint8Array(await new Response(stream).arrayBuffer());
+        }else throw new Error("Compression de document Word non prise en charge.");
+        const xml=decoder.decode(xmlBytes);
+        return xml.replace(/<w:tab\\b[^>]*\\/>/g,"\\t").replace(/<w:br\\b[^>]*\\/>/g,"\\n").replace(/<\\/w:p>/g,"\\n").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&").replace(/&#(\\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/[ \\t]+/g," ").replace(/\\n{3,}/g,"\\n\\n").trim();
+      }
+      cursor+=46+nameLength+extraLength+commentLength;
+    }
+    throw new Error("Le texte principal est absent de ce document Word.");
+  })();
+}
+
 async function getStoredInput(admin:any, owner:string, path:string): Promise<any> {
   if(typeof path!=="string" || !path.startsWith(owner+"/")) throw new Error("Fichier non autorisé.");
   const pieces=path.split("/");
@@ -65,8 +106,7 @@ async function getStoredInput(admin:any, owner:string, path:string): Promise<any
     return {item:{type:"input_file",filename,file_data:"data:"+mime+";base64,"+base64FromBytes(bytes)},filename,mime,size:data.size,path};
   }
   if(extension==="docx"){
-    const extracted=await mammoth.extractRawText({arrayBuffer:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)});
-    const text=String(extracted.value||"").trim();
+    const text=await extractDocxText(bytes);
     if(!text)throw new Error("Aucun texte exploitable n’a été trouvé dans ce document Word.");
     return {item:{type:"input_text",text:"Contenu extrait du document Word "+filename+":\n"+text.slice(0,60000)},filename,mime,size:data.size,path};
   }
