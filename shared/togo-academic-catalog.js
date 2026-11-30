@@ -329,6 +329,9 @@ export const togoAcademicCatalog = {
       {id:"ul-confucius",code:"CONFUCIUS",name:"Institut Confucius – Langue et Culture Chinoises",fieldId:"lettres-langues",components:["Langue chinoise","Traduction et interprétation français-chinois-français"],programs:[
         p("ul-confucius-traduction","Licence professionnelle – Interprétariat-traduction français-chinois-français","Licence professionnelle","lettres-langues")
       ]},
+      {id:"ul-cerme",code:"CERME",name:"Centre d'Excellence Régional pour la Maîtrise de l'Électricité",fieldId:"ingenierie",components:["Ingénierie électrique","Maîtrise de l'énergie électrique"],programs:[
+        p("ul-cerme-conception-elec","Master professionnel – Ingénieur de conception en ingénierie électrique","Master professionnel","ingenierie")
+      ]},
     ]
   },
   "Université de Kara": {
@@ -496,13 +499,11 @@ export const togoAcademicCatalog = {
       {id:"ucao-esi",code:"ESI-DGI",name:"École Supérieure d'Ingénieurs – Département de Génie Informatique",fieldId:"informatique-numerique",components:["Big Data","Cybersécurité","Intelligence artificielle","Génie logiciel","Développement d'applications","Mathématiques et informatique","Réseaux informatiques et télécommunications"],programs:[
         p("ucao-esi-bigdata","Licence – Big Data","Licence","informatique-numerique"),
         p("ucao-esi-cyber","Licence – Cybersécurité","Licence","informatique-numerique"),
-        p("ucao-esi-ia","Licence – Intelligence artificielle","Licence","informatique-numerique"),
-        p("ucao-esi-logiciel","Licence – Génie logiciel","Licence","informatique-numerique"),
         p("ucao-esi-apps","Licence – Développement d'applications","Licence","informatique-numerique"),
         p("ucao-esi-mathinfo","Licence – Mathématiques et informatique","Licence","informatique-numerique"),
         p("ucao-esi-reseaux","Licence – Réseaux informatiques et télécommunications","Licence","informatique-numerique"),
-        p("ucao-esi-ingenieur-1","Cycle ingénieur – Génie informatique, parcours 1","Cycle ingénieur","informatique-numerique"),
-        p("ucao-esi-ingenieur-2","Cycle ingénieur – Génie informatique, parcours 2","Cycle ingénieur","informatique-numerique")
+        p("ucao-esi-ingenieur-ia","Cycle ingénieur – Intelligence artificielle","Cycle ingénieur","informatique-numerique"),
+        p("ucao-esi-ingenieur-logiciel","Cycle ingénieur – Génie logiciel","Cycle ingénieur","informatique-numerique")
       ]},
       {id:"ucao-iseg",code:"ISEG",name:"Institut des Sciences Économiques et de Gestion",fieldId:"gestion-marketing",components:["Économie appliquée","Finance, contrôle et comptabilité","Communication et marketing digital","Ressources humaines","Économie de l'environnement et du développement local","Macroéconomie financière et développement durable","Comptabilité, contrôle et audit","Banque et finance","Management des entreprises","Marketing et commerce"],programs:[
         p("ucao-iseg-eco","Licence – Économie appliquée","Licence","gestion-marketing"),
