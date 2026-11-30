@@ -12,6 +12,7 @@ export const togoAcademicSources = [
   {label:"Université de Kara – portail académique PAUL",url:"https://etu.univkara.tg/parcours",year:"2026-2027"},
   {label:"Ministère de l'Enseignement supérieur – liste des établissements accrédités",url:"https://edusup.gouv.tg/liste-des-etablissements-denseignement-superieur-accredites-par-le-ministere-delegue-charge-de-lenseignement-superieur-et-de-la-recherche/",year:"2026-2027"},
   {label:"Togo Officiel – mise à jour de l'accréditation et liste additive",url:"https://www.republiquetogolaise.tg/education/0909-12261-enseignement-superieur-115-etablissements-reconnus-pour-l-annee-academique-2026-2027",year:"2026-2027"},
+  {label:"Université de Datcha – PAUL, liste des formations 2026-2027",url:"https://etu.univ-datcha.tg/parcours",year:"2026-2027"},
   {label:"Ministère – liste de référence antérieure",url:"https://edusup.gouv.tg/wp-content/uploads/2025/10/LISTE-DES-ETS-RENTREE-2025-2026.pdf",year:"2025-2026"},
   {label:"UCAO-UUT – formations et diplômes",url:"https://ucao-uut.tg/formation-recherche/formations/",year:"2025-2026"},
   {label:"UCAO-UUT – programmes détaillés",url:"https://ucao-uut.tg/formation-recherche/diplomes/",year:"2025-2026"}
@@ -555,26 +556,26 @@ export const togoAcademicCatalog = {
   },
   "Université de Datcha": {
     year:"2026-2027",
-    sourceUrl:"https://www.republiquetogolaise.tg/education/2610-12425-universite-de-datcha-les-resultats-dadmission-reportes-au-30-octobre",
-    coverageNote:"Première rentrée 2026-2027. L'offre finale annoncée comprend 12 filières : cinq à l'ISAE, deux à l'ISIB et cinq à l'ISIST. Les intitulés des cinq parcours ISIST sont repris de l'appel officiel de septembre 2026 ; les fiches d'UE par semestre ne sont pas encore publiées dans les sources consultées.",
+    sourceUrl:"https://etu.univ-datcha.tg/parcours",
+    coverageNote:"Le portail PAUL 2026-2027 confirme les trois composantes et les douze licences professionnelles. Les fiches individuelles d'UE par semestre n'ont pas pu être consultées ; aucune matière n'est donc inventée.",
     faculties:[
-      {id:"ud-isae",code:"ISAE",name:"Institut des Sciences Agronomiques et Environnementales",fieldId:"agronomie",components:["Agroécologie","Productions végétales résilientes","Élevage et pâturages","Mécanisation agricole","Agrobusiness","Sylviculture"],programs:[
-        p("ud-isae-agroecologie","Licence – Agroécologie et productions végétales résilientes","Licence","agronomie"),
-        p("ud-isae-elevage","Licence – Élevages et gestion durable des pâturages","Licence","agronomie"),
-        p("ud-isae-mecanisation","Licence – Mécanisation agricole et gestion des agroéquipements","Licence","agronomie"),
-        p("ud-isae-agrobusiness","Licence – Gestion des entreprises agricoles et agrobusiness","Licence","agronomie"),
-        p("ud-isae-sylviculture","Licence – Sylviculture et gestion durable des forêts","Licence","agronomie")
+      {id:"ud-isae",code:"ISAE",name:"Institut des Sciences Agronomiques et Environnementales",fieldId:"agronomie",components:["Agroécologie","Productions végétales résilientes","Élevage et gestion durable des pâturages","Mécanisation agricole","Écotechnologie","Agrobusiness","Sylviculture"],programs:[
+        p("ud-isae-agroecologie","Licence professionnelle – Agroécologie et productions végétales résilientes","Licence professionnelle","agronomie",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isae-elevage","Licence professionnelle – Élevages et gestion durable des pâturages","Licence professionnelle","agronomie",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isae-agrobusiness","Licence professionnelle – Gestion des entreprises agricoles et agrobusiness","Licence professionnelle","agronomie",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isae-mecanisation","Licence professionnelle – Mécanisation agricole, écotechnologie et gestion des agroéquipements","Licence professionnelle","agronomie",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isae-sylviculture","Licence professionnelle – Sylviculture et gestion durable des forêts","Licence professionnelle","agronomie",null,"https://etu.univ-datcha.tg/parcours")
       ]},
       {id:"ud-isib",code:"ISIB",name:"Institut des Sciences et Ingénieries Biomédicales",fieldId:"sante-medecine",components:["Instrumentation biomédicale","Maintenance biomédicale","Sciences et technologies nucléaires"],programs:[
-        p("ud-isib-instrumentation","Licence – Instrumentation et maintenance biomédicale","Licence","sante-medecine"),
-        p("ud-isib-nucleaire","Licence – Sciences et technologies nucléaires","Licence","sciences-physiques")
+        p("ud-isib-instrumentation","Licence professionnelle – Instrumentation et maintenance biomédicale","Licence professionnelle","sante-medecine",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isib-nucleaire","Licence professionnelle – Sciences et technologies nucléaire","Licence professionnelle","sciences-physiques",null,"https://etu.univ-datcha.tg/parcours")
       ]},
-      {id:"ud-isist",code:"ISIST",name:"Institut Supérieur d’Intelligences et Stratégies Territoriales",fieldId:"sciences-humaines",components:["Santé et gestion des organisations","Gouvernance foncière","Intelligence territoriale et géodonnées","Analyse économique","Management stratégique et suivi-évaluation"],programs:[
-        p("ud-isist-gestion-sante","Licence – Gestion des structures de santé","Licence","sante-medecine"),
-        p("ud-isist-foncier","Licence – Gouvernance et sécurité foncière","Licence","droit-sciences-politiques"),
-        p("ud-isist-geodata","Licence – Intelligence territoriale et Geodata","Licence","sciences-humaines"),
-        p("ud-isist-analyse-eco","Licence – Analyse économique et veille stratégique","Licence","gestion-marketing"),
-        p("ud-isist-management","Licence – Management stratégique et suivi-évaluation","Licence","gestion-marketing")
+      {id:"ud-isist",code:"ISIST",name:"Institut Supérieur d’Intelligences et Stratégies Territoriales",fieldId:"sciences-humaines",components:["Gestion des structures de santé","Gouvernance et sécurité foncière","Intelligence territoriale et Geodata","Analyse économique et veille stratégique","Management stratégique et suivi-évaluation"],programs:[
+        p("ud-isist-analyse-eco","Licence professionnelle – Analyse économique et veille stratégique","Licence professionnelle","gestion-marketing",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isist-gestion-sante","Licence professionnelle – Gestion des structures de santé","Licence professionnelle","sante-medecine",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isist-foncier","Licence professionnelle – Gouvernance et sécurité foncière","Licence professionnelle","droit-sciences-politiques",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isist-geodata","Licence professionnelle – Intelligence territoriale et Geodata","Licence professionnelle","sciences-humaines",null,"https://etu.univ-datcha.tg/parcours"),
+        p("ud-isist-management","Licence professionnelle – Management stratégique et suivi-évaluation","Licence professionnelle","gestion-marketing",null,"https://etu.univ-datcha.tg/parcours")
       ]}
     ]
   },
