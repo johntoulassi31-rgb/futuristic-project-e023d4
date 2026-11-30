@@ -119,7 +119,7 @@ const p = (id,name,grade,fieldId,unitsBySemester=null,sourceUrl=null) => ({
   id,name,grade,fieldId,
   curriculumStatus: unitsBySemester ? "official_units" : "official_path_only",
   unitsBySemester: unitsBySemester || {},
-  sourceUrl: sourceUrl || "https://paul.univ-lome.tg/parcours"
+  sourceUrl: sourceUrl || null
 });
 
 export const togoAcademicCatalog = {
@@ -335,7 +335,7 @@ export const togoAcademicCatalog = {
         p("uk-ispau-master-fr","Master d'enseignement – Français","Master","education"),
         p("uk-ispau-master-hg","Master d'enseignement – Histoire-Géographie","Master","education")
       ]},
-      {id:"uk-ceprodu c".replace(" ",""),code:"CEPRODUC",name:"Centre d'Excellence en Protection Durable des Cultures",fieldId:"agronomie",components:["Phytopharmacie","Protection intégrée des végétaux"],programs:[
+      {id:"uk-ceproduc",code:"CEPRODUC",name:"Centre d'Excellence en Protection Durable des Cultures",fieldId:"agronomie",components:["Phytopharmacie","Protection intégrée des végétaux"],programs:[
         p("uk-ceproduc-pharma","Master recherche – Phytopharmacie","Master recherche","agronomie"),
         p("uk-ceproduc-protection","Master recherche – Protection intégrée des végétaux","Master recherche","agronomie")
       ]},
