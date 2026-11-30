@@ -112,7 +112,7 @@ function geminiParts(content:any):any[] {
 async function geminiResponse(input:any,instructions:string,maxOutputTokens=5000,webSearch=false,jsonOutput=false):Promise<any>{
   const key=Deno.env.get("GEMINI_API_KEY");
   if(!key)throw new Error("Mentora n’est pas encore configurée. Ajoutez GEMINI_API_KEY dans les secrets Supabase.");
-  const model=Deno.env.get("GEMINI_MODEL")||"gemini-3.8-flash";
+  const model=webSearch?"gemini-2.5-flash-lite":(Deno.env.get("GEMINI_MODEL")||"gemini-3.8-flash");
   const messages=Array.isArray(input)?input:[{role:"user",content:input}];
   const contents=messages.map((message:any)=>({
     role:message.role==="assistant"||message.role==="model"?"model":"user",
