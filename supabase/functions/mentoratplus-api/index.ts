@@ -157,6 +157,90 @@ Deno.serve(async req => {
     const academicUnits=Array.isArray(savedLearningProfile.programUnits)?savedLearningProfile.programUnits.slice(0,60).map((unit: any)=>({semester:String(unit.semester||"").slice(0,40),code:String(unit.code||"").slice(0,40),title:String(unit.title||"").slice(0,180),credits:Number.isFinite(Number(unit.credits))?Math.max(0,Math.min(60,Number(unit.credits))):null,nature:String(unit.nature||"").slice(0,40)})).filter((unit: any)=>unit.title):[];
     const academicContext={country:profile.country||"TG",institution:profile.custom_institution||profile.institution||"Université de Lomé",field:profile.field||"Non précisée",faculty:savedLearningProfile.facultyName||"Non précisée",program:savedLearningProfile.programName||"Non précisée",programGrade:savedLearningProfile.programGrade||"Non précisé",programCurriculumStatus:savedLearningProfile.programCurriculumStatus||"not_in_catalog",programSourceUrl:savedLearningProfile.programSourceUrl||null,programUnits:academicUnits,level:profile.level||"Non précisé",role:profile.role||"student"};
 
+    if(path==="/api/assistant/conversations"&&method==="GET"){
+      const {data,error}=await admin.from("ai_conversations").select("id,title,created_at,updated_at").eq("user_id",owner).order("updated_at",{ascending:false}).limit(100);
+      if(error)throw error;
+      return json(data||[]);
+    }
+    const conversationMatch=path.match(/^\/api\/assistant\/conversations\/([^/]+)$/);
+    if(conversationMatch&&["GET","DELETE"].includes(method)){
+      const id=conversationMatch[1];if(!uuid(id))return json({error:"Conversation introuvable."},400);
+      const {data:conversation,error}=await admin.from("ai_conversations").select("*").eq("id",id).eq("user_id",owner).maybeSingle();
+      if(error)throw error;if(!conversation)return json({error:"Conversation introuvable."},404);
+      if(method==="GET"){
+        const messages=(conversation.messages||[]).map((message:any)=>({
+          role:message.role,content:message.content||"",
+          attachments:(message.attachments||[]).map((file:any)=>({name:file.name,mimeType:file.mimeType})),
+          citations:message.citations||[],createdAt:message.createdAt
+        }));
+        return json({id:conversation.id,title:conversation.title,messages});
+      }
+      const paths=(conversation.messages||[]).flatMap((message:any)=>(message.attachments||[]).map((file:any)=>file.path).filter((filePath:string)=>typeof filePath==="string"&&filePath.startsWith(owner+"/chat/")));
+      if(paths.length){
+        const {error:storageError}=await admin.storage.from(FILE_BUCKET).remove([...new Set(paths)]);
+        if(storageError)console.warn("assistant attachment cleanup",storageError.message);
+      }
+      const {error:deleteError}=await admin.from("ai_conversations").delete().eq("id",id).eq("user_id",owner);
+      if(deleteError)throw deleteError;
+      return json({deleted:true});
+    }
+    if(path==="/api/assistant/chat"&&method==="POST"){
+      const prompt=typeof body.content==="string"?body.content.trim():"";
+      const incoming=Array.isArray(body.attachments)?body.attachments:[];
+      if(prompt.length>8000||incoming.length>3||(!prompt&&!incoming.length))return json({error:"Écrivez un message de 1 à 8 000 caractères ou joignez jusqu’à trois fichiers."},400);
+      const conversationId=body.conversationId||null;
+      let existing:any=null;
+      if(conversationId){
+        if(!uuid(conversationId))return json({error:"Conversation invalide."},400);
+        const {data,error}=await admin.from("ai_conversations").select("*").eq("id",conversationId).eq("user_id",owner).maybeSingle();
+        if(error)throw error;if(!data)return json({error:"Conversation introuvable."},404);existing=data;
+      }
+      const history=Array.isArray(existing?.messages)?existing.messages:[];
+      const currentFiles=incoming.map((file:any)=>{
+        if(typeof file?.path!=="string"||!file.path.startsWith(owner+"/chat/")||typeof file.name!=="string")throw new Error("Une pièce jointe n’est pas autorisée.");
+        return {path:file.path,name:file.name.slice(0,180),mimeType:typeof file.mimeType==="string"?file.mimeType.slice(0,120):""};
+      });
+      const pastFiles=history.filter((message:any)=>message.role==="user").slice(-8).reverse().flatMap((message:any)=>Array.isArray(message.attachments)?message.attachments:[]);
+      const allFiles=[...currentFiles,...pastFiles].filter((file:any,index:number,array:any[])=>array.findIndex((item:any)=>item.path===file.path)===index).slice(0,3);
+      const inputParts:any[]=[{type:"input_text",text:prompt||"Analyse les fichiers joints et explique leur contenu."}];
+      let totalFileBytes=0;
+      for(let index=0;index<allFiles.length;index++){
+        const file=allFiles[index];
+        try{
+          const stored=await getStoredInput(admin,owner,file.path);
+          totalFileBytes+=stored.size;
+          if(totalFileBytes>12*1024*1024)throw new Error("La taille totale des documents analysés dans une requête ne doit pas dépasser 12 Mo.");
+          inputParts.push(stored.item);
+        }catch(error){
+          if(index<currentFiles.length)throw error;
+          console.warn("assistant prior attachment unavailable",String(error));
+        }
+      }
+      const prior=history.slice(-20).filter((message:any)=>["user","assistant"].includes(message.role)&&typeof message.content==="string"&&message.content.trim()).map((message:any)=>({role:message.role,content:message.content}));
+      const response=await openAIResponse([...prior,{role:"user",content:inputParts}],generalAssistantInstructions,6000,body.webSearch===true,false);
+      const answer=responseOutputText(response);
+      if(!answer)throw new Error("Mentora n’a pas produit de réponse. Réessayez avec une demande plus courte.");
+      const citations=responseCitations(response);
+      const createdAt=new Date().toISOString();
+      const userMessage={role:"user",content:prompt||"Analyse les fichiers joints et explique leur contenu.",attachments:currentFiles,createdAt};
+      const assistantMessage={role:"assistant",content:answer,citations,createdAt};
+      const newMessages=[...history,userMessage,assistantMessage].slice(-80);
+      const title=existing?.title||((prompt||currentFiles[0]?.name||"Nouvelle conversation").replace(/\s+/g," ").trim().slice(0,72)||"Nouvelle conversation");
+      let saved:any;
+      if(existing){
+        const {data,error}=await admin.from("ai_conversations").update({messages:newMessages,title,updated_at:createdAt}).eq("id",existing.id).eq("user_id",owner).select("id,title").single();
+        if(error)throw error;saved=data;
+      }else{
+        const {data,error}=await admin.from("ai_conversations").insert({user_id:owner,title,messages:newMessages,updated_at:createdAt}).select("id,title").single();
+        if(error)throw error;saved=data;
+      }
+      return json({
+        conversationId:saved.id,title:saved.title,
+        userMessage:{...userMessage,attachments:currentFiles.map((file:any)=>({name:file.name,mimeType:file.mimeType}))},
+        assistantMessage
+      });
+    }
+
     if (path==="/api/projects" && method==="GET") {
       const {data,error}=await admin.from("projects").select("*").eq("owner",owner).order("created_at",{ascending:false}).limit(100);
       if(error) throw error; return json(data||[]);
