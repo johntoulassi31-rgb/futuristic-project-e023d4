@@ -1,0 +1,357 @@
+// Catalogue académique du Togo – version initiale documentée.
+// Les parcours sont repris des portails institutionnels cités.
+// Les UE ne sont ajoutées que lorsqu'une fiche officielle les expose.
+// Toute matière sans maquette officielle doit rester indiquée comme indicative.
+
+export const togoAcademicSources = [
+  {label:"Université de Lomé – établissements",url:"https://univ-lome.tg/etablissements/",year:"2026-2027"},
+  {label:"Université de Lomé – choix des formations",url:"https://univ-lome.tg/choisir-sa-formation/",year:"2026-2027"},
+  {label:"Université de Lomé – portail académique PAUL",url:"https://paul.univ-lome.tg/parcours",year:"2026-2027"},
+  {label:"Université de Kara – facultés et instituts",url:"https://univkara.tg/facultes-et-instituts/",year:"2026-2027"},
+  {label:"Université de Kara – offres de formation",url:"https://univkara.tg/offres-de-formation/",year:"2026-2027"},
+  {label:"Université de Kara – portail académique PAUL",url:"https://etu.univkara.tg/parcours",year:"2026-2027"},
+  {label:"Ministère de l'Enseignement supérieur – établissements reconnus",url:"https://edusup.gouv.tg/wp-content/uploads/2025/10/LISTE-DES-ETS-RENTREE-2025-2026.pdf",year:"2025-2026"}
+];
+
+export const recognizedTogoInstitutions = [
+  "Université de Lomé",
+  "Université de Kara",
+  "Centre international de recherche et d’étude de langues – Village du Bénin (CIREL-VB)",
+  "École normale supérieure d’Atakpamé",
+  "Centre de Formation Bancaire du Togo (CFBT)",
+  "Carrefour Informatique et Bureautique – Institut des Nouvelles Technologies Appliquées (CIB-INTA)",
+  "Centre de Perfectionnement aux Techniques Économiques et Commerciales (CPTEC)",
+  "Centre Informatique de Formation et d’Orientation Professionnelle (CIFOP)",
+  "Centre Omnithérapeutique Africain (COA)",
+  "École de Finance",
+  "École des Cadres",
+  "École des Hautes Études de Sciences et Technologies (HEST)",
+  "École Maritime du Togo (EMARITO)",
+  "École supérieure des arts et sciences du numérique (ESASN)",
+  "École Supérieure d’Administration et de Gestion Notre Dame de l’Église (ESAG-NDE)",
+  "École Supérieure d’Audit et de Management (ESAM)",
+  "École Supérieure d’Informatique et de Gestion (ESIG GLOBAL SUCCESS)",
+  "École Supérieure d’Informatique, de Business et d’Administration (ESIBA)",
+  "École Supérieure de Commerce et de l’Économie Numérique (ESCEN)",
+  "École Supérieure de Formation Professionnelle (CFP ANCILA)",
+  "École Supérieure de Gestion, d’Informatique et des Sciences (ESGIS)",
+  "École Supérieure de Management (ESMA)",
+  "École Supérieure de Technologie, du Cinéma et de l’Audiovisuel (ESTECA)",
+  "École Supérieure des Affaires (ESA-Agoè et ESA-Super Taco)",
+  "École Supérieure des Études Cinématographiques (ESEC)",
+  "École Supérieure des Ponts et Chaussées (ESPC)",
+  "École Supérieure des Sciences Économiques, de Gestion et de la Statistique Dr DJOKA",
+  "École supérieure des techniques appliquées aux bâtiments (ESTABAT)",
+  "École Supérieure des Techniques et Arts de la Communication (ESTAC)",
+  "École Supérieure du Tourisme et d’Hôtellerie Stella Matutina (ESTH-SM)",
+  "École supérieure de formation professionnelle (ESFP-FIMAC)",
+  "Faculté de Théologie des Assemblées de Dieu (FATAD)",
+  "FORMATEC",
+  "Haute Technologie d’Informatique et Bureautique Atlantis (HTIB-ATLANTIS)",
+  "Hôtel École Avenida",
+  "Hôtel École La Savoureuse (HES)",
+  "Institut Africain d’Administration et d’Études Commerciales (IAEC)",
+  "Institut Africain de Développement Sanitaire et Social (IADSS)",
+  "Institut Africain des Sciences, des Technologies et des Métiers (IASTM)",
+  "Institut Africain Le Leadership",
+  "Institut de Formation et de Recherche pour le Développement Durable (IFORDD)",
+  "Institut de Formation Technique Supérieure (IFTS)",
+  "Institut de Mathématique, des Sciences et Technologies (IMaST)",
+  "Institut de Recherche et de Formation en Développement local (IRFODEL-CENTRE)",
+  "Institut de technologie IPNET IT",
+  "Institut du Génie Biomédical de Lomé (IGEB)",
+  "Institut Polytechnique DEFITECH",
+  "Institut Polytechnique des Bâtiments et des Travaux Publics (IPBTP)",
+  "Institut supérieur La Maîtrise",
+  "Institut supérieur Le Technocrate",
+  "Institut supérieur Agata Carelli (ISAC)",
+  "Institut supérieur d’Administration, des Sciences Économiques et de Gestion (ISAGES)",
+  "Institut supérieur de Droit et d’Interprétariat (ISDI)",
+  "Institut supérieur de Management Adonai (ISM ADONAI)",
+  "Institut supérieur de Management et de Développement (ISMAD)",
+  "Haute école des technologies et de management des Lacs (HETML)",
+  "Institut supérieur des technologies et de management (ISTM)",
+  "Institut supérieur des langues et des affaires (ISLA)",
+  "Institut supérieur des sciences économiques et commerciales (ISSEC-KOUVAHEY)",
+  "Institut supérieur Don Bosco",
+  "Institut supérieur privé de management (IPM)",
+  "Institut Universitaire Lucas University College",
+  "Institut Universitaire Global Wealth",
+  "Institut UPSILON Collège de Paris Supérieur",
+  "Institut des technologies avancées (JUMAU ITA)",
+  "Institut supérieur de Bâtiment Ayin’a (ISBA)",
+  "Lomé Business School (LBS)",
+  "Social and Inclusive Business Institute of Togo (SIBI-Togo)",
+  "Institut des Hautes Études des Relations Internationales et Stratégiques (IHERIS)",
+  "École supérieure des arts de la mode et des arts plastiques (ESAMOD)",
+  "Université Catholique de l’Afrique de l’Ouest – Unité universitaire du Togo (UCAO-UUT)",
+  "American Institute of Commonwealth-Togo (AIC-Togo)",
+  "Heritage International University Institute (HIUI)",
+  "Institut Universitaire Nobel (IUN)",
+  "École Supérieure d’Esthétique Appliquée Pharm-A-Peau (ESEA-Q’LS)",
+  "École supérieure de l’aéronautique et des technologies-Togo (ESAT-Togo)",
+  "École des Micro-Entrepreneurs du Centre (EMC-Sokodé)",
+  "École supérieure de Communication et de Gestion (ESCG-Tsévié)",
+  "École supérieure des affaires (ESA-Kara)",
+  "École supérieure des Ponts et Chaussées (ESPC-Kara)",
+  "Institut de Formation aux Métiers de la Sécurité Sociale (IFOMESS-Kara)",
+  "Institut de Formation aux Normes et Technologies de l’Informatique (IFNTI-Sokodé)",
+  "Institut des Sciences Technologies et Arts (ISTA-Kara)",
+  "Institut supérieur de Management Adonai (ISM ADONAI-Kara)",
+  "Institut supérieur de Management Mgr BAKPESSI (Kara)",
+  "Knowbridge University Institute (Sokodé)",
+  "Institut de Recherche et de Formation en Développement local (IRFODEL-CENTRE)",
+  "Institut Consortium Saint John Révélation",
+  "Institute of Strategy and Leadership (ISL)",
+  "École supérieure d’ingénieurs d’Aného (ESIA)",
+  "Hôtel École Concordia",
+  "École supérieure Le Miel de Kpové-Zion",
+  "Univers des leadership international de XOESE (Univers XOESE)",
+  "International School of Technology and Business (ISTB)",
+  "Centre de formation supérieure SartenMode (CFS-SartenMode)",
+  "École supérieure de relations internationales et de diplomatie (ESRID)",
+  "Global University School of Science and Technology (GUST)",
+  "Autre établissement reconnu (à préciser)"
+];
+
+const u = (code,title,credits,nature="Fondamentale") => ({code,title,credits,nature});
+const p = (id,name,grade,fieldId,unitsBySemester=null,sourceUrl=null) => ({
+  id,name,grade,fieldId,
+  curriculumStatus: unitsBySemester ? "official_units" : "official_path_only",
+  unitsBySemester: unitsBySemester || {},
+  sourceUrl: sourceUrl || "https://paul.univ-lome.tg/parcours"
+});
+
+export const togoAcademicCatalog = {
+  "Université de Lomé": {
+    year:"2026-2027",
+    sourceUrl:"https://paul.univ-lome.tg/parcours",
+    coverageNote:"Parcours issus du portail académique PAUL et des pages officielles de l'Université. Les UE affichées ci-dessous sont celles visibles dans les fiches consultées.",
+    faculties:[
+      {id:"ul-fdd",code:"FDD",name:"Faculté de Droit",fieldId:"droit-sciences-politiques",components:["Département de droit public","Département de droit privé"],programs:[
+        p("ul-fdd-public","Licence fondamentale – Droit public","Licence fondamentale","droit-sciences-politiques",{"Semestre 1":[u("DRP101","Théorie générale de l'État",5),u("DRP130","Institutions administratives",3,"Complémentaire"),u("DRV100","Introduction au droit",3,"Complémentaire"),u("DRV104","Méthodologie du droit",3,"Complémentaire"),u("DRV105","Droit des contrats",5),u("DRV139","Sociologie juridique",3,"Complémentaire"),u("ECO111","Fondamentaux de la microéconomie",3,"Complémentaire")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=38"),
+        p("ul-fdd-private","Licence fondamentale – Droit privé","Licence fondamentale","droit-sciences-politiques",{"Semestre 1":[u("DRP101","Théorie générale de l'État",5),u("DRP130","Institutions administratives",3,"Complémentaire"),u("DRV100","Introduction au droit",3,"Complémentaire"),u("DRV104","Méthodologie du droit",3,"Complémentaire"),u("DRV105","Droit des contrats",5),u("DRV139","Sociologie juridique",3,"Complémentaire"),u("ECO111","Fondamentaux de la microéconomie",3,"Complémentaire")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=39")
+      ]},
+      {id:"ul-faseg",code:"FASEG",name:"Faculté des Sciences Économiques et de Gestion",fieldId:"gestion-marketing",components:["Département des Sciences économiques","Département des Sciences de gestion"],programs:[
+        p("ul-faseg-ape","Licence fondamentale – Analyse et Politique économiques","Licence fondamentale","gestion-marketing",{"Semestre 1":[u("CPT100C","Comptabilité de base",5),u("ECO100C","Introduction à l'économie",4),u("ECO101C","Principes de base de la microéconomie",5),u("ECO102C","Principes de base de la macroéconomie",5),u("ECO103C","Analyse mathématique",5),u("ECO104C","Statistique descriptive",4),u("ECO205C","Histoire des faits économiques et sociaux",3)],"Semestre 2":[u("CPT200C","Comptabilité des opérations courantes",6,"Approfondissement"),u("ECO201C","Équilibre partiel en microéconomie",6,"Approfondissement"),u("ECO202C","Modèles de base de la macroéconomie",6,"Approfondissement"),u("ECO203C","Algèbre linéaire",6,"Approfondissement"),u("ECO204C","Séries chronologiques de base",6,"Approfondissement")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=19"),
+        p("ul-faseg-cca","Licence fondamentale – Comptabilité, Contrôle et Audit","Licence fondamentale","gestion-marketing",{"Semestre 1":[u("CPT100C","Comptabilité de base",5),u("ECO100C","Introduction à l'économie",4),u("ECO101C","Principes de base de la microéconomie",5),u("ECO102C","Principes de base de la macroéconomie",5),u("ECO103C","Analyse mathématique",5),u("ECO104C","Statistique descriptive",4),u("ECO205C","Histoire des faits économiques et sociaux",3)],"Semestre 2":[u("CPT200C","Comptabilité des opérations courantes",6,"Approfondissement"),u("ECO201C","Équilibre partiel en microéconomie",6,"Approfondissement"),u("ECO202C","Modèles de base de la macroéconomie",6,"Approfondissement"),u("ECO203C","Algèbre linéaire",6,"Approfondissement"),u("ECO204C","Séries chronologiques de base",6,"Approfondissement")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=22"),
+        p("ul-faseg-dev","Licence fondamentale – Économie du développement","Licence fondamentale","gestion-marketing"),
+        p("ul-faseg-inter","Licence fondamentale – Économie internationale","Licence fondamentale","gestion-marketing"),
+        p("ul-faseg-marketing","Licence fondamentale – Marketing et Stratégie","Licence fondamentale","gestion-marketing"),
+        p("ul-faseg-ogrh","Licence fondamentale – Organisation et Gestion des Ressources Humaines","Licence fondamentale","gestion-marketing")
+      ]},
+      {id:"ul-fshs",code:"FSHS",name:"Faculté des Sciences de l'Homme et de la Société",fieldId:"sciences-humaines-sociales",components:["Département d'Anthropologie et d'Études africaines","Département de Géographie","Département d'Histoire et d'Archéologie","Département de Philosophie","Département de Sociologie"],programs:[
+        p("ul-fshs-anthro","Licence fondamentale – Anthropologie","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-geo","Licence fondamentale – Géographie","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-histoire","Licence fondamentale – Histoire","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-philo","Licence fondamentale – Philosophie générale","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-psy-edu","Licence fondamentale – Psychologie de l'Éducation","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-psy-sante","Licence fondamentale – Psychologie de la Santé","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-psy-travail","Licence fondamentale – Psychologie du Travail","Licence fondamentale","sciences-humaines-sociales"),
+        p("ul-fshs-socio","Licence fondamentale – Sociologie","Licence fondamentale","sciences-humaines-sociales",{"Semestre 1":[u("ANG100S","Anglais : écouter et parler",2,"Transversale"),u("ANT103S","Introduction à l'anthropologie",2,"Complémentaire"),u("FRA100S","Français : écouter et parler",2,"Transversale"),u("HIS183","Cultures et civilisations de l'Afrique de l'Ouest",2,"Complémentaire"),u("INF100S","Initiation à l'informatique",2,"Transversale"),u("PHI101S","Introduction à la philosophie",2,"Complémentaire"),u("SOC101","Histoire de la sociologie : les précurseurs",4),u("SOC110S","Introduction aux méthodes en sciences sociales",4),u("SOC111","Les grandes théories sociologiques",4),u("SOC180","Introduction à la sociologie",4)],"Semestre 2":[u("INF101","Initiation à l'internet",2,"Transversale"),u("PHI111","Introduction à l'éthique",3,"Complémentaire"),u("SOC119","Sociétés et religions",3),u("SOC120","Méthodes des sciences sociales : contextes et usages",4),u("SOC121","Sociologie africaine",4),u("SOC130","Histoire de la sociologie : les fondateurs",4),u("SOC211","Mouvements sociaux et changement social",3,"Approfondissement"),u("SOC219","Sociologie du travail et des organisations",3,"Approfondissement"),u("STA122","Statistiques appliquées aux sciences sociales",2,"Transversale")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=34")
+      ]},
+      {id:"ul-fds",code:"FDS",name:"Faculté des Sciences",fieldId:"sciences-physiques",components:["Départements de mathématiques","Départements de physique","Départements de chimie","Départements de biologie et physiologie animales","Départements de biologie et physiologie végétales","Département de géologie"],programs:[
+        p("ul-fds-animal","Licence fondamentale – Biologie et physiologie animale","Licence fondamentale","sciences-vie-terre",{"Semestre 1":[u("BIO110","Biologie cellulaire",4),u("BIO120","Diversité du monde vivant",4),u("CHM108","Éléments de thermodynamique chimique",2),u("CHM144","Éléments de chimie organique structurale",3),u("DOC160","Recherches documentaires",2),u("GSC110","Géodynamique interne",2),u("GSC111","Minéraux et roches",2),u("MTH150","Algèbre pour sciences de la santé, SVT et agronomie",3),u("PHY100","Éléments de physique",4)],"Semestre 2":[u("BCH200","Éléments de biochimie",2),u("BIO122","Microbiologie générale",4),u("CHM110","Éléments de chimie en solution",2),u("CHM146","Éléments de chimie organique des fonctions",3),u("CHM203","TP de chimie en solution",2),u("ENV200","Éducation environnementale",2),u("GSC112","Géodynamique externe",2),u("GSC113","Éléments de cartographie",2),u("MTH151","Analyse pour sciences de la santé, SVT et agronomie",3),u("MTH160","Calcul de probabilités et statistiques",4),u("PHY101","TP de physique",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=50"),
+        p("ul-fds-vegetal","Licence fondamentale – Biologie et physiologie végétale","Licence fondamentale","sciences-vie-terre",{"Semestre 1":[u("BIO110","Biologie cellulaire",4),u("BIO120","Diversité du monde vivant",4),u("CHM108","Éléments de thermodynamique chimique",2),u("CHM144","Éléments de chimie organique structurale",3),u("DOC160","Recherches documentaires",2),u("GSC110","Géodynamique interne",2),u("GSC111","Minéraux et roches",2),u("MTH150","Algèbre pour sciences de la santé, SVT et agronomie",3)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=51"),
+        p("ul-fds-chimie","Licence fondamentale – Chimie","Licence fondamentale","sciences-physiques"),
+        p("ul-fds-geologie","Licence fondamentale – Géologie","Licence fondamentale","sciences-vie-terre"),
+        p("ul-fds-math","Licence fondamentale – Mathématiques","Licence fondamentale","sciences-physiques"),
+        p("ul-fds-physique","Licence fondamentale – Physique","Licence fondamentale","sciences-physiques",{"Semestre 1":[u("ANG200","Anglais scientifique I",2),u("CHM101","Atomistique",4),u("CHM106","Éléments de thermochimie",3),u("MTH100","Bases mathématiques",4),u("MTH101","Algèbre linéaire de base",4),u("MTH103","Calcul différentiel dans R",4),u("PHY104","Électrostatique et électrocinétique",4),u("PHY106","Mécanique du point matériel",4)],"Semestre 2":[u("ANG201","Anglais scientifique II",2),u("CHM103","Chimie en solution",4),u("CHM305","TP de chimie en solution",2),u("INF100","Initiation à l'informatique",4),u("MTH102","Structures algébriques de base",4),u("MTH104","Calcul intégral et applications",4),u("PHY108","Optique géométrique",4),u("PHY110","Magnétostatique et régimes variables",4)],"Semestre 3":[u("CHM141","Chimie organique structurale I",4),u("CHM211","Équilibres hétérogènes",4),u("MTH107","Géométrie analytique",2),u("PHY112","Électromagnétisme et relativité restreinte",4),u("PHY202","Thermodynamique classique",4),u("PHY203","Métrologie et méthode expérimentale en physique",4),u("PHY204","Logique et électronique",4)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=53")
+      ]},
+      {id:"ul-flla",code:"FLLA",name:"Faculté des Lettres, Langues et Arts",fieldId:"lettres-langues",components:["Département d'Allemand","Département d'Anglais","Département des Études ibériques","Département des Lettres modernes","Département des Sciences du langage"],programs:[
+        p("ul-flla-allemand","Licence fondamentale – Allemand","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ALL102","Lire et écrire l'allemand : compétences de base",2),u("ALL105","Grammaire : construction de phrase et déclinaison",4),u("ALL110","Laboratoire de langue : prononciation des voyelles",2),u("ALL111","Expression orale : exposés et débats",2),u("ALL115","Expression écrite : correspondance",2),u("ALL120","Version : la vie sociale en Allemagne",3),u("ALL121","Thème : vie scolaire",3),u("ALL125","Histoire de la littérature allemande",3),u("ALL130","Civilisation allemande : aperçu général",3),u("FRA100F","Français : écouter et parler",2),u("LNG100E","Initiation à la linguistique générale",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1"),
+        p("ul-flla-anglais","Licence fondamentale – Anglais","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ANG102","Techniques d'expression écrite : correspondance administrative",4),u("ANG103T","Introduction aux genres et fonctions de la littérature",4),u("ANG105","Introduction à la civilisation américaine (1600-1763)",4),u("ANG106","Grammaire anglaise : structure sémantique et lexicale",4),u("ANG107","Initiation à la traduction",4),u("ANG108T","Introduction au théâtre anglophone",4),u("FRA100T","Français de communication de base",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=2"),
+        p("ul-flla-espagnol","Licence fondamentale – Littérature et civilisation hispaniques","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ESP101D","Laboratoire – culture espagnole",4),u("ESP103D","Introduction à la littérature hispano-américaine",3),u("ESP105D","Grammaire : le groupe nominal",3),u("ESP107D","Expression orale : thèmes d'actualité",3),u("ESP110D","Littérature espagnole du Moyen Âge au XVIIIe siècle",3),u("ESP115D","Version : initiation",3)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=3"),
+        p("ul-flla-francais","Licence fondamentale – Littérature africaine et du monde","Licence fondamentale","lettres-langues",{"Semestre 1":[u("FRA110","Techniques narratives",4),u("FRA111","Grammaire normative : morphosyntaxe",4),u("FRA112","Histoire de la littérature française",4),u("FRA115","Latin : étude de la syntaxe",3),u("FRA120","Philologie romane : les voyelles",3),u("FRA125","Le XIXe siècle français",4),u("LNG102T","Introduction à la linguistique générale",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=4"),
+        p("ul-flla-linguistique","Licence fondamentale – Linguistique générale","Licence fondamentale","lettres-langues")
+      ]},
+      {id:"ul-fss",code:"FSS",name:"Faculté des Sciences de la Santé",fieldId:"sante-medecine",components:["Médecine","Pharmacie","Odonto-stomatologie","Santé publique"],programs:[
+        p("ul-fss-medecine","Licence fondamentale – Médecine","Licence fondamentale","sante-medecine",{"Semestre 1":[u("BIO100","Biologie cellulaire",4),u("BIO104","Embryologie générale",2),u("BPH106","Biophysique générale",6),u("CHM108","Chimie générale",5),u("CHM144","Chimie organique",5),u("MTH160","Mathématiques-statistiques",3),u("PHY100","Physique",5)],"Semestre 2":[u("ANA101","Anatomie 1",7),u("BCH210","Biochimie générale",5),u("BIO110","Parasitologie-entomologie",6)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=47"),
+        p("ul-fss-pharmacie","Licence fondamentale – Pharmacie","Licence fondamentale","sante-medecine",{"Semestre 1":[u("BIO100","Biologie cellulaire",4),u("BIO104","Embryologie générale",2),u("BPH106","Biophysique générale",6),u("CHM108","Chimie générale",5),u("CHM144","Chimie organique",5),u("MTH160","Mathématiques-statistiques",3),u("PHY100","Physique",5)],"Semestre 2":[u("ANA101","Anatomie 1",7),u("BCH210","Biochimie générale",5),u("BIO110","Parasitologie-entomologie",6)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=46"),
+        p("ul-fss-odonto","Licence fondamentale – Odonto-stomatologie","Licence fondamentale","sante-medecine"),
+        p("ul-fss-sante-publique","Licence professionnelle – Santé publique polyvalente","Licence professionnelle","sante-medecine"),
+        p("ul-estba-analyses","Licence professionnelle – Analyses médicales et biologiques","Licence professionnelle","sante-medecine"),
+        p("ul-estba-nutrition","Licence professionnelle – Nutrition humaine et diététique","Licence professionnelle","sante-medecine")
+      ]},
+      {id:"ul-inse",code:"INSE",name:"Institut National des Sciences de l'Éducation",fieldId:"education",components:["Sciences de l'éducation","Formation des enseignants"],programs:[
+        p("ul-inse-education","Licence fondamentale – Sciences de l'Éducation","Licence fondamentale","education"),
+        p("ul-inse-anglais","Licence professionnelle – Enseignement de l'anglais","Licence professionnelle","education"),
+        p("ul-inse-batiment","Licence professionnelle – Bâtiment","Licence professionnelle","ingenierie"),
+        p("ul-inse-hg","Licence professionnelle – Enseignement Histoire-Géographie et ECM","Licence professionnelle","education"),
+        p("ul-inse-franglais","Licence professionnelle – Enseignement Français-Anglais","Licence professionnelle","education"),
+        p("ul-inse-maths-pc","Licence professionnelle – Enseignement Mathématiques-Physique-Chimie","Licence professionnelle","education")
+      ]},
+      {id:"ul-iut",code:"IUT-G",name:"Institut Universitaire de Technologie de Gestion",fieldId:"gestion-marketing",components:["Comptabilité et fiscalité","Finance et comptabilité","Gestion commerciale"],programs:[
+        p("ul-iut-cf","Licence professionnelle – Comptabilité et Fiscalité","Licence professionnelle","gestion-marketing"),
+        p("ul-iut-fc","Licence professionnelle – Finance et Comptabilité","Licence professionnelle","gestion-marketing"),
+        p("ul-iut-gc","Licence professionnelle – Gestion commerciale","Licence professionnelle","gestion-marketing")
+      ]},
+      {id:"ul-isica",code:"ISICA",name:"Institut des Sciences de l'Information, de la Communication et des Arts",fieldId:"lettres-langues",components:["Journalisme","Communication des organisations"],programs:[
+        p("ul-isica-journalisme","Licence professionnelle – Journalisme","Licence professionnelle","lettres-langues"),
+        p("ul-isica-communication","Licence professionnelle – Communication des organisations","Licence professionnelle","lettres-langues")
+      ]},
+      {id:"ul-injs",code:"INJS",name:"Institut National de la Jeunesse et des Sports",fieldId:"education",components:["Éducation et motricité","Développement communautaire"],programs:[
+        p("ul-injs-motricite","Licence professionnelle – Éducation et motricité","Licence professionnelle","education"),
+        p("ul-injs-jeunesse","Licence professionnelle – Jeunesse, développement communautaire et entrepreneuriat","Licence professionnelle","education")
+      ]},
+      {id:"ul-esa",code:"ESA",name:"École Supérieure d'Agronomie",fieldId:"agronomie",components:["Agroéconomie","Production et ressources agricoles","Environnement"],programs:[
+        p("ul-esa-agroeco","Licence / parcours d'agroéconomie","Licence","agronomie"),
+        p("ul-esa-environnement","Parcours de génie de l'environnement","Master","agronomie")
+      ]},
+      {id:"ul-ensi",code:"ENSI",name:"École Nationale Supérieure d'Ingénieurs",fieldId:"ingenierie",components:["Génie électrique","Génie civil","Génie mécanique"],programs:[
+        p("ul-ensi-electrique","Master – Génie électrique","Master","ingenierie"),
+        p("ul-ensi-civil","Master – Génie civil","Master","ingenierie"),
+        p("ul-ensi-mecanique","Master – Mécanique appliquée au génie mécanique","Master","ingenierie"),
+        p("ul-ensi-gc-meca","Master – Mécanique appliquée au génie civil","Master","ingenierie")
+      ]},
+      {id:"ul-esaad",code:"ESAAd",name:"École Supérieure des Assistants Administratifs",fieldId:"droit-sciences-politiques",components:["Assistant administratif d'entreprise et d'administration","Assistant administratif juridique","Assistant administratif médical"],programs:[
+        p("ul-esaad-entreprise","Licence professionnelle – Assistant administratif, entreprises et administration","Licence professionnelle","gestion-marketing"),
+        p("ul-esaad-juridique","Licence professionnelle – Assistant administratif juridique","Licence professionnelle","droit-sciences-politiques"),
+        p("ul-esaad-medical","Licence professionnelle – Assistant administratif médical","Licence professionnelle","sante-medecine")
+      ]},
+      {id:"ul-estba",code:"ESTBA",name:"École Supérieure des Techniques Biologiques et Alimentaires",fieldId:"sciences-vie-terre",components:["Analyses biologiques","Nutrition et diététique","Biotechnologies"],programs:[
+        p("ul-estba-analyses2","Licence professionnelle – Analyses médicales et biologiques","Licence professionnelle","sante-medecine"),
+        p("ul-estba-nutrition2","Licence professionnelle – Nutrition humaine et diététique","Licence professionnelle","sante-medecine"),
+        p("ul-estba-biotech","Master – Biotechnologie microbienne et cellulaire","Master","sciences-vie-terre")
+      ]}
+    ]
+  },
+  "Université de Kara": {
+    year:"2026-2027",
+    sourceUrl:"https://univkara.tg/offres-de-formation/",
+    coverageNote:"Le portail public confirme les parcours et leur grade. Les UE détaillées par semestre ne sont pas reproduites ici lorsqu'elles ne figurent pas dans les fiches consultées.",
+    faculties:[
+      {id:"uk-flesh",code:"FLESH",name:"Faculté des Lettres et des Sciences Humaines",fieldId:"sciences-humaines-sociales",components:["Lettres modernes","Études anglophones","Sciences du langage","Géographie","Histoire","Philosophie","Sociologie"],programs:[
+        p("uk-flesh-angl","Licence fondamentale – Études anglophones","Licence fondamentale","lettres-langues"),
+        p("uk-flesh-lettres","Licence fondamentale – Lettres modernes","Licence fondamentale","lettres-langues"),
+        p("uk-flesh-langage","Licence fondamentale – Sciences du langage","Licence fondamentale","lettres-langues"),
+        p("uk-flesh-geo","Licence fondamentale – Géographie","Licence fondamentale","sciences-humaines-sociales"),
+        p("uk-flesh-hist","Licence fondamentale – Histoire","Licence fondamentale","sciences-humaines-sociales"),
+        p("uk-flesh-philo","Licence fondamentale – Philosophie","Licence fondamentale","sciences-humaines-sociales"),
+        p("uk-flesh-socio","Licence fondamentale – Sociologie","Licence fondamentale","sciences-humaines-sociales"),
+        p("uk-flesh-com-digital","Licence professionnelle – Métiers de la communication : communication digitale","Licence professionnelle","lettres-langues"),
+        p("uk-flesh-com-signes","Licence professionnelle – Métiers de la communication : langue des signes","Licence professionnelle","lettres-langues"),
+        p("uk-flesh-journalisme","Licence professionnelle – Métiers de la communication : journalisme","Licence professionnelle","lettres-langues"),
+        p("uk-flesh-tourisme","Licence professionnelle – Langues étrangères appliquées : tourisme et communication interculturelle","Licence professionnelle","lettres-langues"),
+        p("uk-flesh-traduction","Licence professionnelle – Langues étrangères appliquées : traduction et interprétation","Licence professionnelle","lettres-langues"),
+        p("uk-flesh-avs","Licence professionnelle – Travail social : auxiliaire de vie sociale","Licence professionnelle","sciences-humaines-sociales"),
+        p("uk-flesh-crp","Licence professionnelle – Travail social : conseiller de réinsertion et de probation","Licence professionnelle","sciences-humaines-sociales"),
+        p("uk-flesh-educ","Licence professionnelle – Travail social : éducateur spécialisé","Licence professionnelle","sciences-humaines-sociales"),
+        p("uk-flesh-master-amenagement","Master professionnel – Aménagement du territoire et développement régional","Master professionnel","sciences-humaines-sociales"),
+        p("uk-flesh-master-dd","Master professionnel – Développement durable et environnement","Master professionnel","agronomie"),
+        p("uk-flesh-mr-lettres","Master recherche – Lettres modernes","Master recherche","lettres-langues"),
+        p("uk-flesh-mr-ang-amer","Master recherche – Études anglophones : littérature américaine","Master recherche","lettres-langues"),
+        p("uk-flesh-mr-ang-angl","Master recherche – Études anglophones : littérature anglaise","Master recherche","lettres-langues"),
+        p("uk-flesh-mr-ang-afrique","Master recherche – Études anglophones : littérature de l'Afrique anglophone","Master recherche","lettres-langues"),
+        p("uk-flesh-mr-geo","Master recherche – Géographie","Master recherche","sciences-humaines-sociales"),
+        p("uk-flesh-mr-hist-cont","Master recherche – Histoire contemporaine","Master recherche","sciences-humaines-sociales"),
+        p("uk-flesh-mr-hist","Master recherche – Histoire","Master recherche","sciences-humaines-sociales"),
+        p("uk-flesh-mr-philo","Master recherche – Philosophie","Master recherche","sciences-humaines-sociales"),
+        p("uk-flesh-mr-socio","Master recherche – Sociologie","Master recherche","sciences-humaines-sociales"),
+        p("uk-flesh-msl","Master – Sciences du langage","Master","lettres-langues"),
+        p("uk-flesh-doc-lla","Doctorat – Lettres, Langues et Arts","Doctorat","lettres-langues"),
+        p("uk-flesh-doc-shs","Doctorat – Sciences de l'Homme et de la Société","Doctorat","sciences-humaines-sociales")
+      ]},
+      {id:"uk-faseg",code:"FASEG",name:"Faculté des Sciences Économiques et de Gestion",fieldId:"gestion-marketing",components:["Économie","Gestion","Comptabilité, contrôle et audit","Ressources humaines","Entrepreneuriat et marketing","Planification et suivi-évaluation"],programs:[
+        p("uk-faseg-eco","Licence fondamentale – Économie","Licence fondamentale","gestion-marketing"),
+        p("uk-faseg-gestion","Licence fondamentale – Gestion","Licence fondamentale","gestion-marketing"),
+        p("uk-faseg-devlocal","Licence professionnelle – Planification, suivi-évaluation et projets de développement local","Licence professionnelle","gestion-marketing"),
+        p("uk-faseg-cca","Licence professionnelle – Administration des entreprises : Comptabilité, Contrôle et Audit","Licence professionnelle","gestion-marketing"),
+        p("uk-faseg-rh","Licence professionnelle – Administration des entreprises : Entrepreneuriat et Management des ressources humaines","Licence professionnelle","gestion-marketing"),
+        p("uk-faseg-mcca","Master professionnel – Administration des entreprises : Comptabilité, Contrôle et Audit","Master professionnel","gestion-marketing"),
+        p("uk-faseg-emmo","Master professionnel – Entrepreneuriat, Marketing et Management des organisations","Master professionnel","gestion-marketing"),
+        p("uk-faseg-mrh","Master professionnel – Management des ressources humaines","Master professionnel","gestion-marketing"),
+        p("uk-faseg-plan","Master professionnel – Planification du développement","Master professionnel","gestion-marketing"),
+        p("uk-faseg-doc","Doctorat – Sciences économiques et de gestion","Doctorat","gestion-marketing")
+      ]},
+      {id:"uk-fdsp",code:"FDSP",name:"Faculté de Droit et des Sciences Politiques",fieldId:"droit-sciences-politiques",components:["Droit privé","Droit public","Sciences politiques","Justice et droit du procès","Gouvernance"],programs:[
+        p("uk-fdsp-prive","Licence fondamentale – Droit privé","Licence fondamentale","droit-sciences-politiques"),
+        p("uk-fdsp-public","Licence fondamentale – Droit public","Licence fondamentale","droit-sciences-politiques"),
+        p("uk-fdsp-pol","Licence fondamentale – Sciences politiques","Licence fondamentale","droit-sciences-politiques"),
+        p("uk-fdsp-assist","Licence professionnelle – Assistance administrative","Licence professionnelle","droit-sciences-politiques"),
+        p("uk-fdsp-territorial","Licence professionnelle – Métiers de l'administration territoriale","Licence professionnelle","droit-sciences-politiques"),
+        p("uk-fdsp-judiciaire","Master recherche – Justice et droit du procès : contentieux judiciaire","Master recherche","droit-sciences-politiques"),
+        p("uk-fdsp-publics","Master recherche – Justice et droit du procès : contentieux publics","Master recherche","droit-sciences-politiques"),
+        p("uk-fdsp-gouv-int","Master recherche – Sciences politiques : gouvernance internationale","Master recherche","droit-sciences-politiques"),
+        p("uk-fdsp-gouv-pol","Master recherche – Sciences politiques : gouvernance politique","Master recherche","droit-sciences-politiques"),
+        p("uk-fdsp-doc","Doctorat – Sciences juridiques, politiques et d'administration","Doctorat","droit-sciences-politiques")
+      ]},
+      {id:"uk-fast",code:"FAST",name:"Faculté des Sciences et Techniques",fieldId:"sciences-physiques",components:["Chimie","Mathématiques","Physique","Sciences de la vie et de la Terre","Cybersécurité et développement logiciel","Statistiques","Maintenance industrielle"],programs:[
+        p("uk-fast-chimie","Licence fondamentale – Chimie","Licence fondamentale","sciences-physiques"),
+        p("uk-fast-maths","Licence fondamentale – Mathématiques","Licence fondamentale","sciences-physiques"),
+        p("uk-fast-physique","Licence fondamentale – Physique","Licence fondamentale","sciences-physiques"),
+        p("uk-fast-svt","Licence fondamentale – Sciences de la Vie et de la Terre","Licence fondamentale","sciences-vie-terre"),
+        p("uk-fast-maintenance","Licence professionnelle – Maintenance industrielle et services","Licence professionnelle","ingenierie"),
+        p("uk-fast-oceanographie","Licence professionnelle – Océanographie et applications","Licence professionnelle","sciences-vie-terre"),
+        p("uk-fast-cyber","Licence professionnelle – Sécurité informatique et cybersécurité","Licence professionnelle","informatique-numerique"),
+        p("uk-fast-web","Licence professionnelle – Développement web et mobile","Licence professionnelle","informatique-numerique"),
+        p("uk-fast-qualite","Licence professionnelle – Contrôle qualité et sécurité sanitaire des aliments","Licence professionnelle","sciences-vie-terre"),
+        p("uk-fast-stat","Licence professionnelle – Statistique","Licence professionnelle","sciences-physiques"),
+        p("uk-fast-ens-math","Licence d'enseignement – Mathématiques","Licence d'enseignement","education"),
+        p("uk-fast-ens-svt-pc","Licence d'enseignement – SVT / Physique-Chimie","Licence d'enseignement","education"),
+        p("uk-fast-ens-physique","Licence d'enseignement – Sciences physiques","Licence d'enseignement","education"),
+        p("uk-fast-chimie-agro","Licence technologique – Chimie agroalimentaire et pharmacologie","Licence technologique","sciences-vie-terre"),
+        p("uk-fast-chimie-eau","Licence technologique – Chimie, eau et environnement","Licence technologique","sciences-vie-terre"),
+        p("uk-fast-phys-energie","Licence technologique – Physique, énergie et habitat","Licence technologique","ingenierie"),
+        p("uk-fast-master-eau","Master professionnel – Eau et assainissement","Master professionnel","ingenierie"),
+        p("uk-fast-master-nutri","Master professionnel – Nutrition et sécurité alimentaire","Master professionnel","sante-medecine"),
+        p("uk-fast-math-analyse","Master recherche – Mathématiques et applications : analyse mathématique","Master recherche","sciences-physiques"),
+        p("uk-fast-math-proba","Master recherche – Mathématiques et applications : probabilités-statistique","Master recherche","sciences-physiques"),
+        p("uk-fast-chim-env","Master recherche – Chimie de l'environnement","Master recherche","sciences-vie-terre"),
+        p("uk-fast-chim-org","Master recherche – Chimie organique","Master recherche","sciences-physiques"),
+        p("uk-fast-renouv","Master recherche – Énergies renouvelables et habitat","Master recherche","ingenierie"),
+        p("uk-fast-doc","Doctorat – Sciences et technologies","Doctorat","sciences-physiques")
+      ]},
+      {id:"uk-fss",code:"FSS",name:"Faculté des Sciences de la Santé",fieldId:"sante-medecine",components:["Médecine","Pharmacie","Spécialisations médicales"],programs:[
+        p("uk-fss-med-urgence","Master professionnel – Médecine d'urgence","Master professionnel","sante-medecine"),
+        p("uk-fss-doc-med","Doctorat d'État en médecine","Doctorat","sante-medecine"),
+        p("uk-fss-des-gyneco","DES – Gynécologie-obstétrique","DES","sante-medecine"),
+        p("uk-fss-des-urologie","DES – Urologie-andrologie","DES","sante-medecine"),
+        p("uk-fss-des-pediatrie","DES – Pédiatrie","DES","sante-medecine")
+      ]},
+      {id:"uk-isma",code:"ISMA",name:"Institut Supérieur des Métiers de l'Agriculture",fieldId:"agronomie",components:["Agrobusiness","Production animale et halieutique","Horticulture","Soins vétérinaires","Technologie des semences","Protection des végétaux"],programs:[
+        p("uk-isma-agrobusiness","Licence fondamentale – Agrobusiness et politiques agricoles","Licence fondamentale","agronomie"),
+        p("uk-isma-production","Licence fondamentale – Production animale et halieutique","Licence fondamentale","agronomie"),
+        p("uk-isma-horti-mf","Licence professionnelle – Horticulture maraîchère et fruitière","Licence professionnelle","agronomie"),
+        p("uk-isma-horti-ov","Licence professionnelle – Horticulture ornementale et espaces verts","Licence professionnelle","agronomie"),
+        p("uk-isma-vet","Licence professionnelle – Soins vétérinaires","Licence professionnelle","agronomie"),
+        p("uk-isma-semences","Licence professionnelle – Technologie des semences","Licence professionnelle","agronomie"),
+        p("uk-isma-master-agro","Master professionnel – Agrobusiness, management et marketing agricole","Master professionnel","agronomie"),
+        p("uk-isma-master-aqua","Master professionnel – Aquaculture et technologies des produits halieutiques","Master professionnel","agronomie"),
+        p("uk-isma-master-transfo","Master professionnel – Conservation et transformation des produits agricoles","Master professionnel","agronomie"),
+        p("uk-isma-master-management","Master international – Management agricole","Master professionnel","agronomie"),
+        p("uk-isma-master-entreprises","Master – Management des entreprises agricoles","Master","agronomie"),
+        p("uk-isma-master-negoce","Master professionnel – Agrobusiness : négoce et marketing agricole","Master professionnel","agronomie"),
+        p("uk-isma-master-pharma","Master professionnel – Protection intégrée des végétaux et phytopharmacie","Master professionnel","agronomie"),
+        p("uk-isma-master-pa","Master professionnel – Production animale","Master professionnel","agronomie"),
+        p("uk-isma-master-ph","Master professionnel – Production halieutique","Master professionnel","agronomie"),
+        p("uk-isma-doc","Doctorat – Sciences agronomiques","Doctorat","agronomie")
+      ]},
+      {id:"uk-ispau",code:"ISPAU",name:"Institut de Formation en Sciences Pédagogiques et Administration Universitaire",fieldId:"education",components:["Pédagogie","Enseignement des langues","Histoire-géographie","Musique"],programs:[
+        p("uk-ispau-anglais-fr","Licence d'enseignement – Anglais-Français","Licence","education"),
+        p("uk-ispau-hg","Licence d'enseignement – Histoire-Géographie / ECM","Licence","education"),
+        p("uk-ispau-musique","Licence d'enseignement – Musique","Licence","arts-design"),
+        p("uk-ispau-master-ang","Master d'enseignement – Anglais","Master","education"),
+        p("uk-ispau-master-fr","Master d'enseignement – Français","Master","education"),
+        p("uk-ispau-master-hg","Master d'enseignement – Histoire-Géographie","Master","education")
+      ]},
+      {id:"uk-ceprodu c".replace(" ",""),code:"CEPRODUC",name:"Centre d'Excellence en Protection Durable des Cultures",fieldId:"agronomie",components:["Phytopharmacie","Protection intégrée des végétaux"],programs:[
+        p("uk-ceproduc-pharma","Master recherche – Phytopharmacie","Master recherche","agronomie"),
+        p("uk-ceproduc-protection","Master recherche – Protection intégrée des végétaux","Master recherche","agronomie")
+      ]},
+      {id:"uk-enp",code:"ENP-CK",name:"École Nationale Polytechnique – Campus de Kara",fieldId:"ingenierie",components:["Équipements agricoles","Hydrologie","Génie civil","Génie énergétique"],programs:[
+        p("uk-enp-equipements","Licence professionnelle – Équipements agricoles","Licence professionnelle","ingenierie"),
+        p("uk-enp-hydro","Licence professionnelle – Hydrologie","Licence professionnelle","ingenierie"),
+        p("uk-enp-civil","Cycle ingénieur – Génie civil","Cycle ingénieur","ingenierie"),
+        p("uk-enp-energie","Cycle ingénieur – Génie énergétique","Cycle ingénieur","ingenierie")
+      ]}
+    ]
+  }
+};
+
+export function getTogoInstitutionOptions(){
+  return [...recognizedTogoInstitutions];
+}
+export function getTogoFaculties(institution){
+  return togoAcademicCatalog[institution]?.faculties || [];
+}
