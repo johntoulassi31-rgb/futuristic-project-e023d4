@@ -10,7 +10,9 @@ export const togoAcademicSources = [
   {label:"Université de Kara – facultés et instituts",url:"https://univkara.tg/facultes-et-instituts/",year:"2026-2027"},
   {label:"Université de Kara – offres de formation",url:"https://univkara.tg/offres-de-formation/",year:"2026-2027"},
   {label:"Université de Kara – portail académique PAUL",url:"https://etu.univkara.tg/parcours",year:"2026-2027"},
-  {label:"Ministère de l'Enseignement supérieur – établissements reconnus",url:"https://edusup.gouv.tg/wp-content/uploads/2025/10/LISTE-DES-ETS-RENTREE-2025-2026.pdf",year:"2025-2026"},
+  {label:"Ministère de l'Enseignement supérieur – liste des établissements accrédités",url:"https://edusup.gouv.tg/liste-des-etablissements-denseignement-superieur-accredites-par-le-ministere-delegue-charge-de-lenseignement-superieur-et-de-la-recherche/",year:"2026-2027"},
+  {label:"Togo Officiel – mise à jour de l'accréditation et liste additive",url:"https://www.republiquetogolaise.tg/education/0909-12261-enseignement-superieur-115-etablissements-reconnus-pour-l-annee-academique-2026-2027",year:"2026-2027"},
+  {label:"Ministère – liste de référence antérieure",url:"https://edusup.gouv.tg/wp-content/uploads/2025/10/LISTE-DES-ETS-RENTREE-2025-2026.pdf",year:"2025-2026"},
   {label:"UCAO-UUT – formations et diplômes",url:"https://ucao-uut.tg/formation-recherche/formations/",year:"2025-2026"},
   {label:"UCAO-UUT – programmes détaillés",url:"https://ucao-uut.tg/formation-recherche/diplomes/",year:"2025-2026"}
 ];
@@ -18,6 +20,16 @@ export const togoAcademicSources = [
 export const recognizedTogoInstitutions = [
   "Université de Lomé",
   "Université de Kara",
+  "Université de Datcha",
+  "Institut Africain d'Informatique (IAI-Togo)",
+  "École Nationale des Auxiliaires Médicaux (ENAM)",
+  "Centre Régional de Formation pour l’Entretien Routier (CERFER)",
+  "Institut National de Formation Agricole de Tové (INFA-Tové)",
+  "Institut National d’Enseignement Supérieur et de Recherche en Développement Culturel (IRES-RDEC)",
+  "École Africaine des Métiers de l’Architecture et de l’Urbanisme (EAMAU)",
+  "Institut de Formation Fiscale et Douanière (IFFD-OTR)",
+  "Centre de Formation aux Métiers de l’Industrie (CFMI)",
+  "École Nationale Polytechnique (ENP)",
   "Centre international de recherche et d’étude de langues – Village du Bénin (CIREL-VB)",
   "École normale supérieure d’Atakpamé",
   "Centre de Formation Bancaire du Togo (CFBT)",
@@ -112,6 +124,10 @@ export const recognizedTogoInstitutions = [
   "Centre de formation supérieure SartenMode (CFS-SartenMode)",
   "École supérieure de relations internationales et de diplomatie (ESRID)",
   "Global University School of Science and Technology (GUST)",
+  "Académie du Genre et des Inclusions Sociales (AGIS)",
+  "Institut Supérieur Delxia",
+  "Centre de Formation Professionnelle Ancilla (CFP Ancilla)",
+  "Institut Polytechnique DEFITECH",
 ];
 
 const u = (code,title,credits,nature="Fondamentale") => ({code,title,credits,nature});
@@ -530,6 +546,31 @@ export const togoAcademicCatalog = {
         p("uk-cert-philo","Certificat – Psychopédagogie et didactique de la philosophie","Certificat","education"),
         p("uk-cert-pc-maths","Certificat – Psychopédagogie et didactique physique-chimie/mathématiques","Certificat","education"),
         p("uk-cert-svt-pc","Certificat – Psychopédagogie et didactique SVT/physique-chimie","Certificat","education")
+      ]}
+    ]
+  },
+  "Université de Datcha": {
+    year:"2026-2027",
+    sourceUrl:"https://www.republiquetogolaise.tg/education/2610-12425-universite-de-datcha-les-resultats-dadmission-reportes-au-30-octobre",
+    coverageNote:"Première rentrée 2026-2027. L'offre finale annoncée comprend 12 filières : cinq à l'ISAE, deux à l'ISIB et cinq à l'ISIST. Les intitulés des cinq parcours ISIST sont repris de l'appel officiel de septembre 2026 ; les fiches d'UE par semestre ne sont pas encore publiées dans les sources consultées.",
+    faculties:[
+      {id:"ud-isae",code:"ISAE",name:"Institut des Sciences Agronomiques et Environnementales",fieldId:"agronomie",components:["Agroécologie","Productions végétales résilientes","Élevage et pâturages","Mécanisation agricole","Agrobusiness","Sylviculture"],programs:[
+        p("ud-isae-agroecologie","Licence – Agroécologie et productions végétales résilientes","Licence","agronomie"),
+        p("ud-isae-elevage","Licence – Élevages et gestion durable des pâturages","Licence","agronomie"),
+        p("ud-isae-mecanisation","Licence – Mécanisation agricole et gestion des agroéquipements","Licence","agronomie"),
+        p("ud-isae-agrobusiness","Licence – Gestion des entreprises agricoles et agrobusiness","Licence","agronomie"),
+        p("ud-isae-sylviculture","Licence – Sylviculture et gestion durable des forêts","Licence","agronomie")
+      ]},
+      {id:"ud-isib",code:"ISIB",name:"Institut des Sciences et Ingénieries Biomédicales",fieldId:"sante-medecine",components:["Instrumentation biomédicale","Maintenance biomédicale","Sciences et technologies nucléaires"],programs:[
+        p("ud-isib-instrumentation","Licence – Instrumentation et maintenance biomédicale","Licence","sante-medecine"),
+        p("ud-isib-nucleaire","Licence – Sciences et technologies nucléaires","Licence","sciences-physiques")
+      ]},
+      {id:"ud-isist",code:"ISIST",name:"Institut Supérieur d’Intelligences et Stratégies Territoriales",fieldId:"sciences-humaines",components:["Santé et gestion des organisations","Gouvernance foncière","Intelligence territoriale et géodonnées","Analyse économique","Management stratégique et suivi-évaluation"],programs:[
+        p("ud-isist-gestion-sante","Licence – Gestion des structures de santé","Licence","sante-medecine"),
+        p("ud-isist-foncier","Licence – Gouvernance et sécurité foncière","Licence","droit-sciences-politiques"),
+        p("ud-isist-geodata","Licence – Intelligence territoriale et Geodata","Licence","sciences-humaines"),
+        p("ud-isist-analyse-eco","Licence – Analyse économique et veille stratégique","Licence","gestion-marketing"),
+        p("ud-isist-management","Licence – Management stratégique et suivi-évaluation","Licence","gestion-marketing")
       ]}
     ]
   },
