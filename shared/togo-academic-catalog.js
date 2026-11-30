@@ -219,7 +219,11 @@ export const togoAcademicCatalog = {
         p("ul-inse-batiment","Licence professionnelle – Bâtiment","Licence professionnelle","ingenierie"),
         p("ul-inse-hg","Licence professionnelle – Enseignement Histoire-Géographie et ECM","Licence professionnelle","education"),
         p("ul-inse-franglais","Licence professionnelle – Enseignement Français-Anglais","Licence professionnelle","education"),
-        p("ul-inse-maths-pc","Licence professionnelle – Enseignement Mathématiques-Physique-Chimie","Licence professionnelle","education")
+        p("ul-inse-maths-pc","Licence professionnelle – Enseignement Mathématiques-Physique-Chimie","Licence professionnelle","education"),
+        p("ul-inse-master-psy-edu","Master professionnel – Psychologie de l'éducation et de la formation","Master professionnel","education"),
+        p("ul-inse-master-psy-sante","Master professionnel – Psychologie clinique et de la santé","Master professionnel","education"),
+        p("ul-inse-master-psy-travail","Master professionnel – Psychologie du travail et des organisations","Master professionnel","education"),
+        p("ul-inse-master-enseignants","Master professionnel – Formation des enseignants du secondaire, 2e cycle","Master professionnel","education")
       ]},
       {id:"ul-iut",code:"IUT-G",name:"Institut Universitaire de Technologie de Gestion",fieldId:"gestion-marketing",components:["Comptabilité et fiscalité","Finance et comptabilité","Gestion commerciale"],programs:[
         p("ul-iut-cf","Licence professionnelle – Comptabilité et Fiscalité","Licence professionnelle","gestion-marketing"),
@@ -262,17 +266,17 @@ export const togoAcademicCatalog = {
         p("ul-estba-biotech","Master – Biotechnologie microbienne et cellulaire","Master","sciences-vie-terre")
       ]},
       {id:"ul-eam",code:"EAM",name:"École des Assistants Médicaux",fieldId:"sante-medecine",components:["Anesthésie-réanimation","Santé mentale","Hygiène alimentaire et management de la qualité","Gynécologie-obstétrique et néonatologie","Imagerie médicale","Instrumentation chirurgicale"],programs:[
-        p("ul-eam-anesthesie","Master professionnel – Anesthésie-réanimation","Master professionnel","sante-medecine",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=152"),
+        p("ul-eam-anesthesie","Master professionnel – Anesthésie-réanimation","Master professionnel","sante-medecine",{"Semestre 1":[u("ANA601","Anatomie",2),u("ANG601","Anglais",1),u("INF600","Informatique",1),u("PHA601","Pharmacologie",4),u("PHS601","Physiologie",3),u("STH601","Stage hospitalier pratique I",17),u("URM601","Réanimation et urgences enfants",2)],"Semestre 2":[u("ARE601","Anesthésie générale",4),u("ARE602","Anesthésie locorégionale et douleurs",3),u("ARE603","Anesthésie selon le type de chirurgie",3),u("STH602","Stage hospitalier pratique II",17),u("URM602","Réanimation et urgences adulte",3)],"Semestre 3":[u("ARE604","Anesthésie selon le terrain",5),u("ARE605","Travaux dirigés pratiques",6),u("MDR600","Méthodologie",1),u("STH603","Stage hospitalier pratique III",18)],"Semestre 4":[u("RRM601","Mémoire",12),u("SRR601","Stages de responsabilité",18)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=152"),
         p("ul-eam-cadres","Master professionnel – Cadres administratifs des soins de santé","Master professionnel","sante-medecine"),
         p("ul-eam-eau","Master professionnel – Eau et assainissement","Master professionnel","sante-medecine"),
         p("ul-eam-gyneco","Master professionnel – Gynécologie-obstétrique et néonatologie","Master professionnel","sante-medecine"),
-        p("ul-eam-hygiene","Master professionnel – Hygiène alimentaire et management de la qualité","Master professionnel","sante-medecine",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=106"),
+        p("ul-eam-hygiene","Master professionnel – Hygiène alimentaire et management de la qualité","Master professionnel","sante-medecine",{"Semestre 1":[u("BTC611","Bactériologie et virologie",2),u("ECO611","Écologie",2),u("EME611","Éléments de modélisation de l'environnement",2),u("ENT611","Entrepreneuriat",2),u("INF600","Informatique",1),u("PRO611","Rédaction de projets – travaux pratiques",2),u("PRO612","Rédaction de projets – cours",3),u("SOC611","Sociologie de la santé",2),u("STA611","Statistique",1)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=106"),
         p("ul-eam-instrumentation","Master professionnel – Instrumentation chirurgicale des blocs opératoires","Master professionnel","sante-medecine"),
         p("ul-eam-odonto","Master professionnel – Odonto-stomatologie","Master professionnel","sante-medecine"),
         p("ul-eam-ophtalmo","Master professionnel – Ophtalmologie clinique et exploration de la vision","Master professionnel","sante-medecine"),
         p("ul-eam-orl","Master professionnel – Oto-rhino-laryngologie","Master professionnel","sante-medecine"),
         p("ul-eam-radio","Master professionnel – Radiologie et imagerie médicale","Master professionnel","sante-medecine"),
-        p("ul-eam-mental","Master professionnel – Santé mentale","Master professionnel","sante-medecine",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=158")
+        p("ul-eam-mental","Master professionnel – Santé mentale","Master professionnel","sante-medecine",{"Semestre 1":[u("DEO601","Déontologie médicale",1),u("PSY601","Neurologie, psychologie, socio-anthropologie",3),u("PSY602","Psychopathologie générale",2),u("PSY603","Sémiologie des troubles mentaux et diagnostic",3),u("PSY618","Stage pratique I",20),u("SAP601","Politique sanitaire nationale",1)],"Semestre 2":[u("PSY604","Nosographie",2),u("PSY605","Psychothérapie",1),u("PSY606","Chimiothérapie",2),u("PSY607","Sociothérapie, réinsertion et réadaptation",1),u("PSY608","Soins infirmiers en santé mentale et prévention",2),u("PSY620","Stage pratique II",22)],"Semestre 3":[u("ANG600","Anglais médical",1),u("INF600","Informatique",1),u("PSY609","Psychiatrie traditionnelle africaine",2),u("PSY610","Éducation et communication en santé mentale",2),u("PSY611","Administration et gestion des services de santé",1),u("PSY612","Psychiatrie légale",1),u("PSY619","Stage pratique III",22)],"Semestre 4":[u("MCR","Méthodologie de la recherche",1),u("PSY-STAGE","Stage pratique IV",17),u("PSY614","Rédaction et soutenance de mémoire",12)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=158")
       ]},
       {id:"ul-i2m",code:"I2M",name:"Institut des Métiers de la Mer",fieldId:"gestion-marketing",components:["Transit, douanes et consignation","Manutention","Management logistique","Transport maritime"],programs:[
         p("ul-i2m-transit","Licence professionnelle – Transit-Consignation-Armement","Licence professionnelle","gestion-marketing",{"Semestre 1":[u("ANG1130","Maritime English 1",2,"Transversale"),u("CPT1130","Comptabilité générale",2),u("DRP1130","Institutions internationales maritimes",2,"Complémentaire"),u("DRP1132","Introduction générale au statut des gens de mer",2,"Spécialité"),u("DRV1130","Introduction générale au droit",2,"Complémentaire"),u("ECO1130","Introduction générale à l'économie",2),u("ECO1131","Transit-Douanes",3,"Spécialité"),u("ECO1133","Tarification et évaluation",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1062"),
@@ -294,12 +298,6 @@ export const togoAcademicCatalog = {
         p("ul-epl-electrique","Licence professionnelle – Génie électrique","Licence professionnelle","ingenierie"),
         p("ul-epl-civil","Licence professionnelle – Génie civil","Licence professionnelle","ingenierie"),
         p("ul-epl-mecanique","Licence professionnelle – Génie mécanique","Licence professionnelle","ingenierie")
-      ]},
-      {id:"ul-inse-masters",code:"INSE",name:"Institut National des Sciences de l'Éducation – Masters",fieldId:"education",components:["Psychologie de l'éducation et de la formation","Psychologie clinique et de la santé","Psychologie du travail et des organisations","Formation des enseignants du secondaire, deuxième cycle"],programs:[
-        p("ul-inse-master-psy-edu","Master professionnel – Psychologie de l'éducation et de la formation","Master professionnel","education"),
-        p("ul-inse-master-psy-sante","Master professionnel – Psychologie clinique et de la santé","Master professionnel","education"),
-        p("ul-inse-master-psy-travail","Master professionnel – Psychologie du travail et des organisations","Master professionnel","education"),
-        p("ul-inse-master-enseignants","Master professionnel – Formation des enseignants du secondaire, 2e cycle","Master professionnel","education")
       ]},
       {id:"ul-confucius",code:"CONFUCIUS",name:"Institut Confucius – Langue et Culture Chinoises",fieldId:"lettres-langues",components:["Langue chinoise","Traduction et interprétation français-chinois-français"],programs:[
         p("ul-confucius-traduction","Licence professionnelle – Interprétariat-traduction français-chinois-français","Licence professionnelle","lettres-langues")
