@@ -10,7 +10,9 @@ export const togoAcademicSources = [
   {label:"Université de Kara – facultés et instituts",url:"https://univkara.tg/facultes-et-instituts/",year:"2026-2027"},
   {label:"Université de Kara – offres de formation",url:"https://univkara.tg/offres-de-formation/",year:"2026-2027"},
   {label:"Université de Kara – portail académique PAUL",url:"https://etu.univkara.tg/parcours",year:"2026-2027"},
-  {label:"Ministère de l'Enseignement supérieur – établissements reconnus",url:"https://edusup.gouv.tg/wp-content/uploads/2025/10/LISTE-DES-ETS-RENTREE-2025-2026.pdf",year:"2025-2026"}
+  {label:"Ministère de l'Enseignement supérieur – établissements reconnus",url:"https://edusup.gouv.tg/wp-content/uploads/2025/10/LISTE-DES-ETS-RENTREE-2025-2026.pdf",year:"2025-2026"},
+  {label:"UCAO-UUT – formations et diplômes",url:"https://ucao-uut.tg/formation-recherche/formations/",year:"2025-2026"},
+  {label:"UCAO-UUT – programmes détaillés",url:"https://ucao-uut.tg/formation-recherche/diplomes/",year:"2025-2026"}
 ];
 
 export const recognizedTogoInstitutions = [
@@ -100,7 +102,6 @@ export const recognizedTogoInstitutions = [
   "Institut supérieur de Management Adonai (ISM ADONAI-Kara)",
   "Institut supérieur de Management Mgr BAKPESSI (Kara)",
   "Knowbridge University Institute (Sokodé)",
-  "Institut de Recherche et de Formation en Développement local (IRFODEL-CENTRE)",
   "Institut Consortium Saint John Révélation",
   "Institute of Strategy and Leadership (ISL)",
   "École supérieure d’ingénieurs d’Aného (ESIA)",
@@ -111,7 +112,6 @@ export const recognizedTogoInstitutions = [
   "Centre de formation supérieure SartenMode (CFS-SartenMode)",
   "École supérieure de relations internationales et de diplomatie (ESRID)",
   "Global University School of Science and Technology (GUST)",
-  "Autre établissement reconnu (à préciser)"
 ];
 
 const u = (code,title,credits,nature="Fondamentale") => ({code,title,credits,nature});
@@ -474,6 +474,55 @@ export const togoAcademicCatalog = {
         p("uk-cert-philo","Certificat – Psychopédagogie et didactique de la philosophie","Certificat","education"),
         p("uk-cert-pc-maths","Certificat – Psychopédagogie et didactique physique-chimie/mathématiques","Certificat","education"),
         p("uk-cert-svt-pc","Certificat – Psychopédagogie et didactique SVT/physique-chimie","Certificat","education")
+      ]}
+    ]
+  },
+  "UCAO-UUT": {
+    year:"2025-2026",
+    sourceUrl:"https://ucao-uut.tg/formation-recherche/formations/",
+    coverageNote:"Parcours relevés sur le site officiel de l'UCAO-UUT. Les maquettes détaillées d'unités d'enseignement ne sont pas reproduites lorsque la page publique ne les expose pas.",
+    faculties:[
+      {id:"ucao-issj",code:"ISSJ",name:"Institut Supérieur des Sciences Juridiques",fieldId:"droit-sciences-politiques",components:["Droit privé","Droit public","Droit et fiscalité de l'entreprise","Droit maritime et activités portuaires","Droit bancaire, financier et des assurances","Propriété intellectuelle et numérique","Collectivités territoriales et management public","Marchés publics et partenariat public-privé","Droit international et diplomatie"],programs:[
+        p("ucao-issj-lic-prive","Licence – Droit privé","Licence","droit-sciences-politiques"),
+        p("ucao-issj-lic-public","Licence – Droit public","Licence","droit-sciences-politiques"),
+        p("ucao-issj-master-fiscal","Master – Droit et fiscalité de l'entreprise","Master","droit-sciences-politiques"),
+        p("ucao-issj-master-maritime","Master – Droit maritime et activités portuaires","Master","droit-sciences-politiques"),
+        p("ucao-issj-master-banque","Master – Droit bancaire, financier et des assurances","Master","droit-sciences-politiques"),
+        p("ucao-issj-master-numerique","Master – Droit de la propriété intellectuelle et du numérique","Master","droit-sciences-politiques"),
+        p("ucao-issj-master-collectivites","Master – Droit des collectivités territoriales et management public","Master","droit-sciences-politiques"),
+        p("ucao-issj-master-marches","Master – Droit des marchés publics et partenariat public-privé","Master","droit-sciences-politiques"),
+        p("ucao-issj-master-international","Master – Droit international et diplomatie","Master","droit-sciences-politiques")
+      ]},
+      {id:"ucao-esi",code:"ESI-DGI",name:"École Supérieure d'Ingénieurs – Département de Génie Informatique",fieldId:"informatique-numerique",components:["Big Data","Cybersécurité","Intelligence artificielle","Génie logiciel","Développement d'applications","Mathématiques et informatique","Réseaux informatiques et télécommunications"],programs:[
+        p("ucao-esi-bigdata","Licence – Big Data","Licence","informatique-numerique"),
+        p("ucao-esi-cyber","Licence – Cybersécurité","Licence","informatique-numerique"),
+        p("ucao-esi-ia","Licence – Intelligence artificielle","Licence","informatique-numerique"),
+        p("ucao-esi-logiciel","Licence – Génie logiciel","Licence","informatique-numerique"),
+        p("ucao-esi-apps","Licence – Développement d'applications","Licence","informatique-numerique"),
+        p("ucao-esi-mathinfo","Licence – Mathématiques et informatique","Licence","informatique-numerique"),
+        p("ucao-esi-reseaux","Licence – Réseaux informatiques et télécommunications","Licence","informatique-numerique"),
+        p("ucao-esi-ingenieur-1","Cycle ingénieur – Génie informatique, parcours 1","Cycle ingénieur","informatique-numerique"),
+        p("ucao-esi-ingenieur-2","Cycle ingénieur – Génie informatique, parcours 2","Cycle ingénieur","informatique-numerique")
+      ]},
+      {id:"ucao-iseg",code:"ISEG",name:"Institut des Sciences Économiques et de Gestion",fieldId:"gestion-marketing",components:["Économie appliquée","Finance, contrôle et comptabilité","Communication et marketing digital","Ressources humaines","Économie de l'environnement et du développement local","Macroéconomie financière et développement durable","Comptabilité, contrôle et audit","Banque et finance","Management des entreprises","Marketing et commerce"],programs:[
+        p("ucao-iseg-eco","Licence – Économie appliquée","Licence","gestion-marketing"),
+        p("ucao-iseg-fcc","Licence – Finance, contrôle et comptabilité","Licence","gestion-marketing"),
+        p("ucao-iseg-cmd","Licence – Communication et marketing digital","Licence","gestion-marketing"),
+        p("ucao-iseg-rh","Licence – Ressources humaines","Licence","gestion-marketing"),
+        p("ucao-iseg-eedl","Master – Économie de l'environnement et du développement local","Master","gestion-marketing"),
+        p("ucao-iseg-mfdd","Master – Macroéconomie financière et développement durable","Master","gestion-marketing"),
+        p("ucao-iseg-cca","Master – Comptabilité, contrôle et audit","Master","gestion-marketing"),
+        p("ucao-iseg-bf","Master – Banque et finance","Master","gestion-marketing"),
+        p("ucao-iseg-mde","Master – Management des entreprises","Master","gestion-marketing"),
+        p("ucao-iseg-mc","Master – Marketing et commerce","Master","gestion-marketing")
+      ]},
+      {id:"ucao-imet",code:"IMETIC",name:"Institut des Médias et des Technologies de l'Information et de la Communication",fieldId:"lettres-langues",components:["Communication digitale et marketing des médias","Communication institutionnelle et relations publiques","Journalisme multimédia et production audiovisuelle","Communication publique et politique","Communication, intelligence artificielle et innovations numériques","Médias numériques, production créative et industries culturelles"],programs:[
+        p("ucao-imet-lic-cmd","Licence – Communication digitale et marketing des médias","Licence","lettres-langues"),
+        p("ucao-imet-lic-inst","Licence – Communication institutionnelle et relations publiques","Licence","lettres-langues"),
+        p("ucao-imet-lic-journalisme","Licence – Journalisme multimédia et production audiovisuelle","Licence","lettres-langues"),
+        p("ucao-imet-master-pol","Master – Communication publique et politique","Master","lettres-langues"),
+        p("ucao-imet-master-ia","Master – Communication, IA et innovations numériques","Master","lettres-langues"),
+        p("ucao-imet-master-medias","Master – Médias numériques, production créative et industries culturelles","Master","lettres-langues")
       ]}
     ]
   }
