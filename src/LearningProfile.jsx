@@ -45,13 +45,17 @@ export default function LearningProfile({profile,onSaved}){
  async function save(e){
   e.preventDefault();setBusy(true);setError('');setSuccess('');
   try{
+   const programUnits=selectedProgram?Object.entries(selectedProgram.unitsBySemester||{}).flatMap(([semester,units])=>units.map(unit=>({semester,...unit}))).slice(0,60):[];
    const payload={
     ...form,
     faculty:selectedFaculty?.id||'',
     facultyName:selectedFaculty?.name||'',
     program:selectedProgram?.id||'',
     programName:selectedProgram?.name||'',
-    programGrade:selectedProgram?.grade||''
+    programGrade:selectedProgram?.grade||'',
+    programCurriculumStatus:selectedProgram?.curriculumStatus||'not_in_catalog',
+    programSourceUrl:selectedProgram?.sourceUrl||togoAcademicCatalog[form.institution]?.sourceUrl||'',
+    programUnits
    };
    const data=await api('/api/learning/profile','PATCH',payload);
    onSaved?.(data);
