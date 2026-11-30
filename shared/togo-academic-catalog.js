@@ -130,7 +130,15 @@ export const togoAcademicCatalog = {
     faculties:[
       {id:"ul-fdd",code:"FDD",name:"Faculté de Droit",fieldId:"droit-sciences-politiques",components:["Département de droit public","Département de droit privé"],programs:[
         p("ul-fdd-public","Licence fondamentale – Droit public","Licence fondamentale","droit-sciences-politiques",{"Semestre 1":[u("DRP101","Théorie générale de l'État",5),u("DRP130","Institutions administratives",3,"Complémentaire"),u("DRV100","Introduction au droit",3,"Complémentaire"),u("DRV104","Méthodologie du droit",3,"Complémentaire"),u("DRV105","Droit des contrats",5),u("DRV139","Sociologie juridique",3,"Complémentaire"),u("ECO111","Fondamentaux de la microéconomie",3,"Complémentaire")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=38"),
-        p("ul-fdd-private","Licence fondamentale – Droit privé","Licence fondamentale","droit-sciences-politiques",{"Semestre 1":[u("DRP101","Théorie générale de l'État",5),u("DRP130","Institutions administratives",3,"Complémentaire"),u("DRV100","Introduction au droit",3,"Complémentaire"),u("DRV104","Méthodologie du droit",3,"Complémentaire"),u("DRV105","Droit des contrats",5),u("DRV139","Sociologie juridique",3,"Complémentaire"),u("ECO111","Fondamentaux de la microéconomie",3,"Complémentaire")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=39")
+        p("ul-fdd-private","Licence fondamentale – Droit privé","Licence fondamentale","droit-sciences-politiques",{"Semestre 1":[u("DRP101","Théorie générale de l'État",5),u("DRP130","Institutions administratives",3,"Complémentaire"),u("DRV100","Introduction au droit",3,"Complémentaire"),u("DRV104","Méthodologie du droit",3,"Complémentaire"),u("DRV105","Droit des contrats",5),u("DRV139","Sociologie juridique",3,"Complémentaire"),u("ECO111","Fondamentaux de la microéconomie",3,"Complémentaire")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=39"),
+        p("ul-fdd-master-affaires","Master professionnel – Droit des affaires et fiscalité","Master professionnel","droit-sciences-politiques"),
+        p("ul-fdd-master-conflits","Master professionnel – Conflits, paix et sécurité","Master professionnel","droit-sciences-politiques"),
+        p("ul-fdd-master-durabilite","Master professionnel – Gouvernance et durabilité","Master professionnel","droit-sciences-politiques"),
+        p("ul-fdd-master-transport","Master professionnel – Gouvernance et régulation des transports et de la logistique internationale","Master professionnel","droit-sciences-politiques"),
+        p("ul-fdd-master-commande","Master professionnel – Ingénierie de la commande publique","Master professionnel","droit-sciences-politiques"),
+        p("ul-fdd-master-env","Master recherche – Droit et politique de l'environnement","Master recherche","droit-sciences-politiques"),
+        p("ul-fdd-master-prive","Master recherche – Droit privé fondamental","Master recherche","droit-sciences-politiques"),
+        p("ul-fdd-master-public","Master recherche – Droit public fondamental","Master recherche","droit-sciences-politiques")
       ]},
       {id:"ul-faseg",code:"FASEG",name:"Faculté des Sciences Économiques et de Gestion",fieldId:"gestion-marketing",components:["Département des Sciences économiques","Département des Sciences de gestion"],programs:[
         p("ul-faseg-ape","Licence fondamentale – Analyse et Politique économiques","Licence fondamentale","gestion-marketing",{"Semestre 1":[u("CPT100C","Comptabilité de base",5),u("ECO100C","Introduction à l'économie",4),u("ECO101C","Principes de base de la microéconomie",5),u("ECO102C","Principes de base de la macroéconomie",5),u("ECO103C","Analyse mathématique",5),u("ECO104C","Statistique descriptive",4),u("ECO205C","Histoire des faits économiques et sociaux",3)],"Semestre 2":[u("CPT200C","Comptabilité des opérations courantes",6,"Approfondissement"),u("ECO201C","Équilibre partiel en microéconomie",6,"Approfondissement"),u("ECO202C","Modèles de base de la macroéconomie",6,"Approfondissement"),u("ECO203C","Algèbre linéaire",6,"Approfondissement"),u("ECO204C","Séries chronologiques de base",6,"Approfondissement")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=19"),
@@ -138,17 +146,31 @@ export const togoAcademicCatalog = {
         p("ul-faseg-dev","Licence fondamentale – Économie du développement","Licence fondamentale","gestion-marketing"),
         p("ul-faseg-inter","Licence fondamentale – Économie internationale","Licence fondamentale","gestion-marketing"),
         p("ul-faseg-marketing","Licence fondamentale – Marketing et Stratégie","Licence fondamentale","gestion-marketing"),
-        p("ul-faseg-ogrh","Licence fondamentale – Organisation et Gestion des Ressources Humaines","Licence fondamentale","gestion-marketing")
+        p("ul-faseg-ogrh","Licence fondamentale – Organisation et Gestion des Ressources Humaines","Licence fondamentale","gestion-marketing"),
+        p("ul-faseg-master-cca","Master recherche – Sciences de gestion : Comptabilité, Contrôle et Audit","Master recherche","gestion-marketing"),
+        p("ul-faseg-master-mkst","Master recherche – Sciences de gestion : Marketing et Stratégie","Master recherche","gestion-marketing"),
+        p("ul-faseg-master-ogrh","Master recherche – Sciences de gestion : Organisation et Gestion des Ressources Humaines","Master recherche","gestion-marketing"),
+        p("ul-faseg-master-ape","Master recherche – Sciences économiques : Analyse et Politique Économique","Master recherche","gestion-marketing"),
+        p("ul-faseg-master-inter","Master recherche – Sciences économiques : Économie internationale","Master recherche","gestion-marketing"),
+        p("ul-faseg-master-dev","Master recherche – Sciences économiques : Économie du développement","Master recherche","gestion-marketing"),
+        p("ul-faseg-master-entre","Master professionnel – Entrepreneuriat","Master professionnel","gestion-marketing")
       ]},
-      {id:"ul-fshs",code:"FSHS",name:"Faculté des Sciences de l'Homme et de la Société",fieldId:"sciences-humaines-sociales",components:["Département d'Anthropologie et d'Études africaines","Département de Géographie","Département d'Histoire et d'Archéologie","Département de Philosophie","Département de Sociologie"],programs:[
-        p("ul-fshs-anthro","Licence fondamentale – Anthropologie","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-geo","Licence fondamentale – Géographie","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-histoire","Licence fondamentale – Histoire","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-philo","Licence fondamentale – Philosophie générale","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-psy-edu","Licence fondamentale – Psychologie de l'Éducation","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-psy-sante","Licence fondamentale – Psychologie de la Santé","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-psy-travail","Licence fondamentale – Psychologie du Travail","Licence fondamentale","sciences-humaines-sociales"),
-        p("ul-fshs-socio","Licence fondamentale – Sociologie","Licence fondamentale","sciences-humaines-sociales",{"Semestre 1":[u("ANG100S","Anglais : écouter et parler",2,"Transversale"),u("ANT103S","Introduction à l'anthropologie",2,"Complémentaire"),u("FRA100S","Français : écouter et parler",2,"Transversale"),u("HIS183","Cultures et civilisations de l'Afrique de l'Ouest",2,"Complémentaire"),u("INF100S","Initiation à l'informatique",2,"Transversale"),u("PHI101S","Introduction à la philosophie",2,"Complémentaire"),u("SOC101","Histoire de la sociologie : les précurseurs",4),u("SOC110S","Introduction aux méthodes en sciences sociales",4),u("SOC111","Les grandes théories sociologiques",4),u("SOC180","Introduction à la sociologie",4)],"Semestre 2":[u("INF101","Initiation à l'internet",2,"Transversale"),u("PHI111","Introduction à l'éthique",3,"Complémentaire"),u("SOC119","Sociétés et religions",3),u("SOC120","Méthodes des sciences sociales : contextes et usages",4),u("SOC121","Sociologie africaine",4),u("SOC130","Histoire de la sociologie : les fondateurs",4),u("SOC211","Mouvements sociaux et changement social",3,"Approfondissement"),u("SOC219","Sociologie du travail et des organisations",3,"Approfondissement"),u("STA122","Statistiques appliquées aux sciences sociales",2,"Transversale")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=34")
+      {id:"ul-fshs",code:"FSHS",name:"Faculté des Sciences de l'Homme et de la Société",fieldId:"sciences-humaines",components:["Département d'Anthropologie et d'Études africaines","Département de Géographie","Département d'Histoire et d'Archéologie","Département de Philosophie","Département de Sociologie"],programs:[
+        p("ul-fshs-anthro","Licence fondamentale – Anthropologie","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-geo","Licence fondamentale – Géographie","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-histoire","Licence fondamentale – Histoire","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-philo","Licence fondamentale – Philosophie générale","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-psy-edu","Licence fondamentale – Psychologie de l'Éducation","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-psy-sante","Licence fondamentale – Psychologie de la Santé","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-psy-travail","Licence fondamentale – Psychologie du Travail","Licence fondamentale","sciences-humaines"),
+        p("ul-fshs-socio","Licence fondamentale – Sociologie","Licence fondamentale","sciences-humaines",{"Semestre 1":[u("ANG100S","Anglais : écouter et parler",2,"Transversale"),u("ANT103S","Introduction à l'anthropologie",2,"Complémentaire"),u("FRA100S","Français : écouter et parler",2,"Transversale"),u("HIS183","Cultures et civilisations de l'Afrique de l'Ouest",2,"Complémentaire"),u("INF100S","Initiation à l'informatique",2,"Transversale"),u("PHI101S","Introduction à la philosophie",2,"Complémentaire"),u("SOC101","Histoire de la sociologie : les précurseurs",4),u("SOC110S","Introduction aux méthodes en sciences sociales",4),u("SOC111","Les grandes théories sociologiques",4),u("SOC180","Introduction à la sociologie",4)],"Semestre 2":[u("INF101","Initiation à l'internet",2,"Transversale"),u("PHI111","Introduction à l'éthique",3,"Complémentaire"),u("SOC119","Sociétés et religions",3),u("SOC120","Méthodes des sciences sociales : contextes et usages",4),u("SOC121","Sociologie africaine",4),u("SOC130","Histoire de la sociologie : les fondateurs",4),u("SOC211","Mouvements sociaux et changement social",3,"Approfondissement"),u("SOC219","Sociologie du travail et des organisations",3,"Approfondissement"),u("STA122","Statistiques appliquées aux sciences sociales",2,"Transversale")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=34"),
+        p("ul-fshs-master-clinique","Master professionnel – Psychologie clinique et de la santé","Master professionnel","sciences-humaines"),
+        p("ul-fshs-master-climat","Master – Changement climatique et sécurité humaine","Master","sciences-humaines"),
+        p("ul-fshs-master-geomatique","Master professionnel – Géomatique appliquée","Master professionnel","sciences-humaines"),
+        p("ul-fshs-master-doc","Master professionnel – Gestion de l'information et de la documentation","Master professionnel","sciences-humaines"),
+        p("ul-fshs-master-geo-urbain","Master – Géographie urbaine, urbanisme et aménagement","Master","sciences-humaines"),
+        p("ul-fshs-master-socio-dev","Master – Sociologie du développement","Master","sciences-humaines"),
+        p("ul-fshs-master-socio-pol","Master – Sociologie politique","Master","sciences-humaines")
       ]},
       {id:"ul-fds",code:"FDS",name:"Faculté des Sciences",fieldId:"sciences-physiques",components:["Départements de mathématiques","Départements de physique","Départements de chimie","Départements de biologie et physiologie animales","Départements de biologie et physiologie végétales","Département de géologie"],programs:[
         p("ul-fds-animal","Licence fondamentale – Biologie et physiologie animale","Licence fondamentale","sciences-vie-terre",{"Semestre 1":[u("BIO110","Biologie cellulaire",4),u("BIO120","Diversité du monde vivant",4),u("CHM108","Éléments de thermodynamique chimique",2),u("CHM144","Éléments de chimie organique structurale",3),u("DOC160","Recherches documentaires",2),u("GSC110","Géodynamique interne",2),u("GSC111","Minéraux et roches",2),u("MTH150","Algèbre pour sciences de la santé, SVT et agronomie",3),u("PHY100","Éléments de physique",4)],"Semestre 2":[u("BCH200","Éléments de biochimie",2),u("BIO122","Microbiologie générale",4),u("CHM110","Éléments de chimie en solution",2),u("CHM146","Éléments de chimie organique des fonctions",3),u("CHM203","TP de chimie en solution",2),u("ENV200","Éducation environnementale",2),u("GSC112","Géodynamique externe",2),u("GSC113","Éléments de cartographie",2),u("MTH151","Analyse pour sciences de la santé, SVT et agronomie",3),u("MTH160","Calcul de probabilités et statistiques",4),u("PHY101","TP de physique",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=50"),
@@ -156,20 +178,40 @@ export const togoAcademicCatalog = {
         p("ul-fds-chimie","Licence fondamentale – Chimie","Licence fondamentale","sciences-physiques"),
         p("ul-fds-geologie","Licence fondamentale – Géologie","Licence fondamentale","sciences-vie-terre"),
         p("ul-fds-math","Licence fondamentale – Mathématiques","Licence fondamentale","sciences-physiques"),
-        p("ul-fds-physique","Licence fondamentale – Physique","Licence fondamentale","sciences-physiques",{"Semestre 1":[u("ANG200","Anglais scientifique I",2),u("CHM101","Atomistique",4),u("CHM106","Éléments de thermochimie",3),u("MTH100","Bases mathématiques",4),u("MTH101","Algèbre linéaire de base",4),u("MTH103","Calcul différentiel dans R",4),u("PHY104","Électrostatique et électrocinétique",4),u("PHY106","Mécanique du point matériel",4)],"Semestre 2":[u("ANG201","Anglais scientifique II",2),u("CHM103","Chimie en solution",4),u("CHM305","TP de chimie en solution",2),u("INF100","Initiation à l'informatique",4),u("MTH102","Structures algébriques de base",4),u("MTH104","Calcul intégral et applications",4),u("PHY108","Optique géométrique",4),u("PHY110","Magnétostatique et régimes variables",4)],"Semestre 3":[u("CHM141","Chimie organique structurale I",4),u("CHM211","Équilibres hétérogènes",4),u("MTH107","Géométrie analytique",2),u("PHY112","Électromagnétisme et relativité restreinte",4),u("PHY202","Thermodynamique classique",4),u("PHY203","Métrologie et méthode expérimentale en physique",4),u("PHY204","Logique et électronique",4)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=53")
+        p("ul-fds-physique","Licence fondamentale – Physique","Licence fondamentale","sciences-physiques",{"Semestre 1":[u("ANG200","Anglais scientifique I",2),u("CHM101","Atomistique",4),u("CHM106","Éléments de thermochimie",3),u("MTH100","Bases mathématiques",4),u("MTH101","Algèbre linéaire de base",4),u("MTH103","Calcul différentiel dans R",4),u("PHY104","Électrostatique et électrocinétique",4),u("PHY106","Mécanique du point matériel",4)],"Semestre 2":[u("ANG201","Anglais scientifique II",2),u("CHM103","Chimie en solution",4),u("CHM305","TP de chimie en solution",2),u("INF100","Initiation à l'informatique",4),u("MTH102","Structures algébriques de base",4),u("MTH104","Calcul intégral et applications",4),u("PHY108","Optique géométrique",4),u("PHY110","Magnétostatique et régimes variables",4)],"Semestre 3":[u("CHM141","Chimie organique structurale I",4),u("CHM211","Équilibres hétérogènes",4),u("MTH107","Géométrie analytique",2),u("PHY112","Électromagnétisme et relativité restreinte",4),u("PHY202","Thermodynamique classique",4),u("PHY203","Métrologie et méthode expérimentale en physique",4),u("PHY204","Logique et électronique",4)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=53"),
+        p("ul-fds-master-eau","Master recherche – Chimie de l'eau et de l'environnement","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-org","Master recherche – Chimie organique","Master recherche","sciences-physiques"),
+        p("ul-fds-master-bio","Master recherche – Sciences de la vie : sciences biologiques et biomédicales","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-ecos","Master recherche – Aménagement et gestion des écosystèmes tropicaux","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-geo","Master recherche – Géosciences : hydrologie et hydrogéologie","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-math","Master recherche – Mathématiques et applications","Master recherche","sciences-physiques"),
+        p("ul-fds-master-aviaire","Master recherche – Sciences aviaires","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-phys","Master recherche – Physique : énergie et matériaux","Master recherche","sciences-physiques")
       ]},
       {id:"ul-flla",code:"FLLA",name:"Faculté des Lettres, Langues et Arts",fieldId:"lettres-langues",components:["Département d'Allemand","Département d'Anglais","Département des Études ibériques","Département des Lettres modernes","Département des Sciences du langage"],programs:[
         p("ul-flla-allemand","Licence fondamentale – Allemand","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ALL102","Lire et écrire l'allemand : compétences de base",2),u("ALL105","Grammaire : construction de phrase et déclinaison",4),u("ALL110","Laboratoire de langue : prononciation des voyelles",2),u("ALL111","Expression orale : exposés et débats",2),u("ALL115","Expression écrite : correspondance",2),u("ALL120","Version : la vie sociale en Allemagne",3),u("ALL121","Thème : vie scolaire",3),u("ALL125","Histoire de la littérature allemande",3),u("ALL130","Civilisation allemande : aperçu général",3),u("FRA100F","Français : écouter et parler",2),u("LNG100E","Initiation à la linguistique générale",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1"),
         p("ul-flla-anglais","Licence fondamentale – Anglais","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ANG102","Techniques d'expression écrite : correspondance administrative",4),u("ANG103T","Introduction aux genres et fonctions de la littérature",4),u("ANG105","Introduction à la civilisation américaine (1600-1763)",4),u("ANG106","Grammaire anglaise : structure sémantique et lexicale",4),u("ANG107","Initiation à la traduction",4),u("ANG108T","Introduction au théâtre anglophone",4),u("FRA100T","Français de communication de base",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=2"),
         p("ul-flla-espagnol","Licence fondamentale – Littérature et civilisation hispaniques","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ESP101D","Laboratoire – culture espagnole",4),u("ESP103D","Introduction à la littérature hispano-américaine",3),u("ESP105D","Grammaire : le groupe nominal",3),u("ESP107D","Expression orale : thèmes d'actualité",3),u("ESP110D","Littérature espagnole du Moyen Âge au XVIIIe siècle",3),u("ESP115D","Version : initiation",3)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=3"),
         p("ul-flla-francais","Licence fondamentale – Littérature africaine et du monde","Licence fondamentale","lettres-langues",{"Semestre 1":[u("FRA110","Techniques narratives",4),u("FRA111","Grammaire normative : morphosyntaxe",4),u("FRA112","Histoire de la littérature française",4),u("FRA115","Latin : étude de la syntaxe",3),u("FRA120","Philologie romane : les voyelles",3),u("FRA125","Le XIXe siècle français",4),u("LNG102T","Introduction à la linguistique générale",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=4"),
-        p("ul-flla-linguistique","Licence fondamentale – Linguistique générale","Licence fondamentale","lettres-langues")
+        p("ul-flla-linguistique","Licence fondamentale – Linguistique générale","Licence fondamentale","lettres-langues"),
+        p("ul-flla-master-linguistique","Master recherche – Linguistique générale","Master recherche","lettres-langues"),
+        p("ul-flla-master-ang","Master recherche – Linguistique anglaise","Master recherche","lettres-langues"),
+        p("ul-flla-master-allemand","Master recherche – Littérature et civilisation allemandes","Master recherche","lettres-langues"),
+        p("ul-flla-master-ang-afrique","Master recherche – Littérature de l'Afrique anglophone","Master recherche","lettres-langues"),
+        p("ul-flla-master-francophone","Master recherche – Littérature francophone","Master recherche","lettres-langues"),
+        p("ul-flla-master-hispanique","Master recherche – Civilisations du monde hispanique","Master recherche","lettres-langues")
       ]},
       {id:"ul-fss",code:"FSS",name:"Faculté des Sciences de la Santé",fieldId:"sante-medecine",components:["Médecine","Pharmacie","Odonto-stomatologie","Santé publique"],programs:[
         p("ul-fss-medecine","Licence fondamentale – Médecine","Licence fondamentale","sante-medecine",{"Semestre 1":[u("BIO100","Biologie cellulaire",4),u("BIO104","Embryologie générale",2),u("BPH106","Biophysique générale",6),u("CHM108","Chimie générale",5),u("CHM144","Chimie organique",5),u("MTH160","Mathématiques-statistiques",3),u("PHY100","Physique",5)],"Semestre 2":[u("ANA101","Anatomie 1",7),u("BCH210","Biochimie générale",5),u("BIO110","Parasitologie-entomologie",6)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=47"),
         p("ul-fss-pharmacie","Licence fondamentale – Pharmacie","Licence fondamentale","sante-medecine",{"Semestre 1":[u("BIO100","Biologie cellulaire",4),u("BIO104","Embryologie générale",2),u("BPH106","Biophysique générale",6),u("CHM108","Chimie générale",5),u("CHM144","Chimie organique",5),u("MTH160","Mathématiques-statistiques",3),u("PHY100","Physique",5)],"Semestre 2":[u("ANA101","Anatomie 1",7),u("BCH210","Biochimie générale",5),u("BIO110","Parasitologie-entomologie",6)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=46"),
         p("ul-fss-odonto","Licence fondamentale – Odonto-stomatologie","Licence fondamentale","sante-medecine"),
         p("ul-fss-sante-publique","Licence professionnelle – Santé publique polyvalente","Licence professionnelle","sante-medecine"),
+        p("ul-fss-master-epidemio","Master professionnel – Épidémiologie de terrain","Master professionnel","sante-medecine"),
+        p("ul-fss-master-med","Master recherche – Médecine","Master recherche","sante-medecine"),
+        p("ul-fss-master-odonto","Master recherche – Odonto-stomatologie","Master recherche","sante-medecine"),
+        p("ul-fss-master-onehealth","Master recherche – One Health (une seule santé)","Master recherche","sante-medecine"),
+        p("ul-fss-master-pharma","Master recherche – Pharmacie","Master recherche","sante-medecine"),
+        p("ul-fss-du-catastrophe","Diplôme universitaire – Médecine de catastrophe","Diplôme universitaire","sante-medecine"),
         p("ul-estba-analyses","Licence professionnelle – Analyses médicales et biologiques","Licence professionnelle","sante-medecine"),
         p("ul-estba-nutrition","Licence professionnelle – Nutrition humaine et diététique","Licence professionnelle","sante-medecine")
       ]},
@@ -196,7 +238,12 @@ export const togoAcademicCatalog = {
       ]},
       {id:"ul-esa",code:"ESA",name:"École Supérieure d'Agronomie",fieldId:"agronomie",components:["Agroéconomie","Production et ressources agricoles","Environnement"],programs:[
         p("ul-esa-agroeco","Licence / parcours d'agroéconomie","Licence","agronomie"),
-        p("ul-esa-environnement","Parcours de génie de l'environnement","Master","agronomie")
+        p("ul-esa-environnement","Parcours de génie de l'environnement","Master","agronomie"),
+        p("ul-esa-phytotech","Licence professionnelle – Phytotechnie générale","Licence professionnelle","agronomie","https://paul.univ-lome.tg/parcours/offre?id_parcours=9"),
+        p("ul-esa-socioeco","Licence professionnelle – Socio-économie rurale","Licence professionnelle","agronomie"),
+        p("ul-esa-zootech","Licence professionnelle – Zootechnie","Licence professionnelle","agronomie"),
+        p("ul-esa-master-agrobio","Master professionnel – Agrobioingénieur","Master professionnel","agronomie"),
+        p("ul-esa-master-agrobusiness","Master professionnel – Agrobusiness, management et marketing agricole","Master professionnel","agronomie")
       ]},
       {id:"ul-ensi",code:"ENSI",name:"École Nationale Supérieure d'Ingénieurs",fieldId:"ingenierie",components:["Génie électrique","Génie civil","Génie mécanique"],programs:[
         p("ul-ensi-electrique","Master – Génie électrique","Master","ingenierie"),
@@ -212,8 +259,40 @@ export const togoAcademicCatalog = {
       {id:"ul-estba",code:"ESTBA",name:"École Supérieure des Techniques Biologiques et Alimentaires",fieldId:"sciences-vie-terre",components:["Analyses biologiques","Nutrition et diététique","Biotechnologies"],programs:[
         p("ul-estba-analyses2","Licence professionnelle – Analyses médicales et biologiques","Licence professionnelle","sante-medecine"),
         p("ul-estba-nutrition2","Licence professionnelle – Nutrition humaine et diététique","Licence professionnelle","sante-medecine"),
+        p("ul-estba-analyse-aliments","Licence professionnelle – Analyse et contrôle des aliments","Licence professionnelle","sciences-vie-terre"),
+        p("ul-estba-master-biomed","Master professionnel – Analyses biomédicales","Master professionnel","sante-medecine"),
         p("ul-estba-biotech","Master – Biotechnologie microbienne et cellulaire","Master","sciences-vie-terre")
-      ]}
+      ]},
+      {id:"ul-eam",code:"EAM",name:"École des Assistants Médicaux",fieldId:"sante-medecine",components:["Anesthésie-réanimation","Santé mentale","Hygiène alimentaire et management de la qualité","Gynécologie-obstétrique et néonatologie","Imagerie médicale","Instrumentation chirurgicale"],programs:[
+        p("ul-eam-anesthesie","Master professionnel – Anesthésie-réanimation","Master professionnel","sante-medecine","https://paul.univ-lome.tg/parcours/offre?id_parcours=152"),
+        p("ul-eam-cadres","Master professionnel – Cadres administratifs des soins de santé","Master professionnel","sante-medecine"),
+        p("ul-eam-eau","Master professionnel – Eau et assainissement","Master professionnel","sante-medecine"),
+        p("ul-eam-gyneco","Master professionnel – Gynécologie-obstétrique et néonatologie","Master professionnel","sante-medecine"),
+        p("ul-eam-hygiene","Master professionnel – Hygiène alimentaire et management de la qualité","Master professionnel","sante-medecine","https://paul.univ-lome.tg/parcours/offre?id_parcours=106"),
+        p("ul-eam-instrumentation","Master professionnel – Instrumentation chirurgicale des blocs opératoires","Master professionnel","sante-medecine"),
+        p("ul-eam-odonto","Master professionnel – Odonto-stomatologie","Master professionnel","sante-medecine"),
+        p("ul-eam-ophtalmo","Master professionnel – Ophtalmologie clinique et exploration de la vision","Master professionnel","sante-medecine"),
+        p("ul-eam-orl","Master professionnel – Oto-rhino-laryngologie","Master professionnel","sante-medecine"),
+        p("ul-eam-radio","Master professionnel – Radiologie et imagerie médicale","Master professionnel","sante-medecine"),
+        p("ul-eam-mental","Master professionnel – Santé mentale","Master professionnel","sante-medecine","https://paul.univ-lome.tg/parcours/offre?id_parcours=158")
+      ]},
+      {id:"ul-i2m",code:"I2M",name:"Institut des Métiers de la Mer",fieldId:"gestion-marketing",components:["Transit, douanes et consignation","Manutention","Management logistique","Transport maritime"],programs:[
+        p("ul-i2m-transit","Licence professionnelle – Transit-Consignation-Armement","Licence professionnelle","gestion-marketing",{"Semestre 1":[u("ANG1130","Maritime English 1",2,"Transversale"),u("CPT1130","Comptabilité générale",2),u("DRP1130","Institutions internationales maritimes",2,"Complémentaire"),u("DRP1132","Introduction générale au statut des gens de mer",2,"Spécialité"),u("DRV1130","Introduction générale au droit",2,"Complémentaire"),u("ECO1130","Introduction générale à l'économie",2),u("ECO1131","Transit-Douanes",3,"Spécialité"),u("ECO1133","Tarification et évaluation",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1062"),
+        p("ul-i2m-logistique","Licence professionnelle – Manutention et Management Logistique","Licence professionnelle","gestion-marketing",{"Semestre 1":[u("ANG1130","Maritime English 1",2,"Transversale"),u("CPT1130","Comptabilité générale",3),u("DRP1130","Institutions internationales maritimes",2,"Complémentaire"),u("DRP1132","Introduction générale au statut des gens de mer",2,"Spécialité"),u("DRV1130","Introduction générale au droit",2,"Complémentaire"),u("ECO1130","Introduction générale à l'économie",2),u("ECO1131","Transit-Douanes",3,"Spécialité")]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1063")
+      ]},
+      {id:"ul-cervida",code:"CERViDA-DOUNEDON",name:"Centre d'Excellence Régional sur les Villes Durables en Afrique",fieldId:"sciences-humaines",components:["Aménagement urbain durable","Prospective territoriale","Planification urbaine","Eau et assainissement","Transport urbain durable"],programs:[
+        p("ul-cervida-eau","Master professionnel – Eau et assainissement (urbanisme)","Master professionnel","sciences-humaines"),
+        p("ul-cervida-logistique","Master professionnel – Logistique et transport urbain durable","Master professionnel","sciences-humaines"),
+        p("ul-cervida-prospective","Master professionnel – Prospective territoriale et planification urbaine","Master professionnel","sciences-humaines"),
+        p("ul-cervida-amenagement","Master recherche – Aménagement urbain durable","Master recherche","sciences-humaines"),
+        p("ul-cervida-villes","Master recherche – Villes durables en Afrique","Master recherche","sciences-humaines")
+      ]},
+      {id:"ul-ci2l",code:"CI2L",name:"Centre International de Langues de Lomé",fieldId:"lettres-langues",components:["Interprétation de conférence","Anglais-français-anglais"],programs:[
+        p("ul-ci2l-conference","Master professionnel – Interprétation de conférence anglais-français-anglais","Master professionnel","lettres-langues")
+      ]},
+      {id:"ul-confucius",code:"CONFUCIUS",name:"Institut Confucius – Langue et Culture Chinoises",fieldId:"lettres-langues",components:["Langue chinoise","Traduction et interprétation français-chinois-français"],programs:[
+        p("ul-confucius-traduction","Licence professionnelle – Interprétariat-traduction français-chinois-français","Licence professionnelle","lettres-langues")
+      ]},
     ]
   },
   "Université de Kara": {
@@ -221,36 +300,36 @@ export const togoAcademicCatalog = {
     sourceUrl:"https://univkara.tg/offres-de-formation/",
     coverageNote:"Le portail public confirme les parcours et leur grade. Les UE détaillées par semestre ne sont pas reproduites ici lorsqu'elles ne figurent pas dans les fiches consultées.",
     faculties:[
-      {id:"uk-flesh",code:"FLESH",name:"Faculté des Lettres et des Sciences Humaines",fieldId:"sciences-humaines-sociales",components:["Lettres modernes","Études anglophones","Sciences du langage","Géographie","Histoire","Philosophie","Sociologie"],programs:[
+      {id:"uk-flesh",code:"FLESH",name:"Faculté des Lettres et des Sciences Humaines",fieldId:"sciences-humaines",components:["Lettres modernes","Études anglophones","Sciences du langage","Géographie","Histoire","Philosophie","Sociologie"],programs:[
         p("uk-flesh-angl","Licence fondamentale – Études anglophones","Licence fondamentale","lettres-langues"),
         p("uk-flesh-lettres","Licence fondamentale – Lettres modernes","Licence fondamentale","lettres-langues"),
         p("uk-flesh-langage","Licence fondamentale – Sciences du langage","Licence fondamentale","lettres-langues"),
-        p("uk-flesh-geo","Licence fondamentale – Géographie","Licence fondamentale","sciences-humaines-sociales"),
-        p("uk-flesh-hist","Licence fondamentale – Histoire","Licence fondamentale","sciences-humaines-sociales"),
-        p("uk-flesh-philo","Licence fondamentale – Philosophie","Licence fondamentale","sciences-humaines-sociales"),
-        p("uk-flesh-socio","Licence fondamentale – Sociologie","Licence fondamentale","sciences-humaines-sociales"),
+        p("uk-flesh-geo","Licence fondamentale – Géographie","Licence fondamentale","sciences-humaines"),
+        p("uk-flesh-hist","Licence fondamentale – Histoire","Licence fondamentale","sciences-humaines"),
+        p("uk-flesh-philo","Licence fondamentale – Philosophie","Licence fondamentale","sciences-humaines"),
+        p("uk-flesh-socio","Licence fondamentale – Sociologie","Licence fondamentale","sciences-humaines"),
         p("uk-flesh-com-digital","Licence professionnelle – Métiers de la communication : communication digitale","Licence professionnelle","lettres-langues"),
         p("uk-flesh-com-signes","Licence professionnelle – Métiers de la communication : langue des signes","Licence professionnelle","lettres-langues"),
         p("uk-flesh-journalisme","Licence professionnelle – Métiers de la communication : journalisme","Licence professionnelle","lettres-langues"),
         p("uk-flesh-tourisme","Licence professionnelle – Langues étrangères appliquées : tourisme et communication interculturelle","Licence professionnelle","lettres-langues"),
         p("uk-flesh-traduction","Licence professionnelle – Langues étrangères appliquées : traduction et interprétation","Licence professionnelle","lettres-langues"),
-        p("uk-flesh-avs","Licence professionnelle – Travail social : auxiliaire de vie sociale","Licence professionnelle","sciences-humaines-sociales"),
-        p("uk-flesh-crp","Licence professionnelle – Travail social : conseiller de réinsertion et de probation","Licence professionnelle","sciences-humaines-sociales"),
-        p("uk-flesh-educ","Licence professionnelle – Travail social : éducateur spécialisé","Licence professionnelle","sciences-humaines-sociales"),
-        p("uk-flesh-master-amenagement","Master professionnel – Aménagement du territoire et développement régional","Master professionnel","sciences-humaines-sociales"),
+        p("uk-flesh-avs","Licence professionnelle – Travail social : auxiliaire de vie sociale","Licence professionnelle","sciences-humaines"),
+        p("uk-flesh-crp","Licence professionnelle – Travail social : conseiller de réinsertion et de probation","Licence professionnelle","sciences-humaines"),
+        p("uk-flesh-educ","Licence professionnelle – Travail social : éducateur spécialisé","Licence professionnelle","sciences-humaines"),
+        p("uk-flesh-master-amenagement","Master professionnel – Aménagement du territoire et développement régional","Master professionnel","sciences-humaines"),
         p("uk-flesh-master-dd","Master professionnel – Développement durable et environnement","Master professionnel","agronomie"),
         p("uk-flesh-mr-lettres","Master recherche – Lettres modernes","Master recherche","lettres-langues"),
         p("uk-flesh-mr-ang-amer","Master recherche – Études anglophones : littérature américaine","Master recherche","lettres-langues"),
         p("uk-flesh-mr-ang-angl","Master recherche – Études anglophones : littérature anglaise","Master recherche","lettres-langues"),
         p("uk-flesh-mr-ang-afrique","Master recherche – Études anglophones : littérature de l'Afrique anglophone","Master recherche","lettres-langues"),
-        p("uk-flesh-mr-geo","Master recherche – Géographie","Master recherche","sciences-humaines-sociales"),
-        p("uk-flesh-mr-hist-cont","Master recherche – Histoire contemporaine","Master recherche","sciences-humaines-sociales"),
-        p("uk-flesh-mr-hist","Master recherche – Histoire","Master recherche","sciences-humaines-sociales"),
-        p("uk-flesh-mr-philo","Master recherche – Philosophie","Master recherche","sciences-humaines-sociales"),
-        p("uk-flesh-mr-socio","Master recherche – Sociologie","Master recherche","sciences-humaines-sociales"),
+        p("uk-flesh-mr-geo","Master recherche – Géographie","Master recherche","sciences-humaines"),
+        p("uk-flesh-mr-hist-cont","Master recherche – Histoire contemporaine","Master recherche","sciences-humaines"),
+        p("uk-flesh-mr-hist","Master recherche – Histoire","Master recherche","sciences-humaines"),
+        p("uk-flesh-mr-philo","Master recherche – Philosophie","Master recherche","sciences-humaines"),
+        p("uk-flesh-mr-socio","Master recherche – Sociologie","Master recherche","sciences-humaines"),
         p("uk-flesh-msl","Master – Sciences du langage","Master","lettres-langues"),
         p("uk-flesh-doc-lla","Doctorat – Lettres, Langues et Arts","Doctorat","lettres-langues"),
-        p("uk-flesh-doc-shs","Doctorat – Sciences de l'Homme et de la Société","Doctorat","sciences-humaines-sociales")
+        p("uk-flesh-doc-shs","Doctorat – Sciences de l'Homme et de la Société","Doctorat","sciences-humaines")
       ]},
       {id:"uk-faseg",code:"FASEG",name:"Faculté des Sciences Économiques et de Gestion",fieldId:"gestion-marketing",components:["Économie","Gestion","Comptabilité, contrôle et audit","Ressources humaines","Entrepreneuriat et marketing","Planification et suivi-évaluation"],programs:[
         p("uk-faseg-eco","Licence fondamentale – Économie","Licence fondamentale","gestion-marketing"),
@@ -350,7 +429,7 @@ export const togoAcademicCatalog = {
 };
 
 export function getTogoInstitutionOptions(){
-  return [...recognizedTogoInstitutions];
+  return [...new Set(recognizedTogoInstitutions)];
 }
 export function getTogoFaculties(institution){
   return togoAcademicCatalog[institution]?.faculties || [];
