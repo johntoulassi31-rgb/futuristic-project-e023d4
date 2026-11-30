@@ -147,13 +147,25 @@ export const togoAcademicCatalog = {
         p("ul-faseg-inter","Licence fondamentale – Économie internationale","Licence fondamentale","gestion-marketing"),
         p("ul-faseg-marketing","Licence fondamentale – Marketing et Stratégie","Licence fondamentale","gestion-marketing"),
         p("ul-faseg-ogrh","Licence fondamentale – Organisation et Gestion des Ressources Humaines","Licence fondamentale","gestion-marketing"),
-        p("ul-faseg-master-cca","Master recherche – Sciences de gestion : Comptabilité, Contrôle et Audit","Master recherche","gestion-marketing"),
-        p("ul-faseg-master-mkst","Master recherche – Sciences de gestion : Marketing et Stratégie","Master recherche","gestion-marketing"),
-        p("ul-faseg-master-ogrh","Master recherche – Sciences de gestion : Organisation et Gestion des Ressources Humaines","Master recherche","gestion-marketing"),
-        p("ul-faseg-master-ape","Master recherche – Sciences économiques : Analyse et Politique Économique","Master recherche","gestion-marketing"),
-        p("ul-faseg-master-inter","Master recherche – Sciences économiques : Économie internationale","Master recherche","gestion-marketing"),
-        p("ul-faseg-master-dev","Master recherche – Sciences économiques : Économie du développement","Master recherche","gestion-marketing"),
-        p("ul-faseg-master-entre","Master professionnel – Entrepreneuriat","Master professionnel","gestion-marketing")
+        p("ul-faseg-pro-cca","Master professionnel – Comptabilité, Contrôle et Audit","Master professionnel","gestion-marketing"),
+        p("ul-faseg-pro-cca-fc","Master professionnel – Comptabilité, Contrôle et Audit – Formation continue","Master professionnel","gestion-marketing"),
+        p("ul-faseg-pro-ea","Master professionnel – Économie appliquée – Formation continue","Master professionnel","gestion-marketing"),
+        p("ul-faseg-pro-gestion","Master professionnel – Gestion","Master professionnel","gestion-marketing"),
+        p("ul-faseg-pro-logistique","Master professionnel – Stratégies et innovations de la chaîne logistique internationale","Master professionnel","gestion-marketing"),
+        p("ul-faseg-recherche-cca","Master recherche – Comptabilité, Contrôle et Audit","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-dev","Master recherche – Économie du développement","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-finance","Master recherche – Finance d'entreprise","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-gestion","Master recherche – Gestion","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-management","Master recherche – Management","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-rh","Master recherche – Management des ressources humaines","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-marketing","Master recherche – Marketing et commerce","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-banque","Master recherche – Monnaie, banque et fiscalité","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-banque-finance","Master recherche – Monnaie, banque, finance et fiscalité","Master recherche","gestion-marketing"),
+        p("ul-faseg-recherche-relations","Master recherche – Relations économiques internationales","Master recherche","gestion-marketing"),
+        p("ul-faseg-doctorat-gestion","Doctorat – Sciences de gestion","Doctorat","gestion-marketing"),
+        p("ul-faseg-doctorat-eco","Doctorat – Sciences économiques","Doctorat","gestion-marketing"),
+        p("ul-faseg-sup-cae","Diplôme supérieur – Centre d'administration des entreprises","SUP","gestion-marketing"),
+        p("ul-faseg-cert-admin","Certificat de qualification professionnelle – Administration des entreprises","Certificat","gestion-marketing")
       ]},
       {id:"ul-fshs",code:"FSHS",name:"Faculté des Sciences de l'Homme et de la Société",fieldId:"sciences-humaines",components:["Département d'Anthropologie et d'Études africaines","Département de Géographie","Département d'Histoire et d'Archéologie","Département de Philosophie","Département de Sociologie"],programs:[
         p("ul-fshs-anthro","Licence fondamentale – Anthropologie","Licence fondamentale","sciences-humaines"),
@@ -186,7 +198,14 @@ export const togoAcademicCatalog = {
         p("ul-fds-master-geo","Master recherche – Géosciences : hydrologie et hydrogéologie","Master recherche","sciences-vie-terre"),
         p("ul-fds-master-math","Master recherche – Mathématiques et applications","Master recherche","sciences-physiques"),
         p("ul-fds-master-aviaire","Master recherche – Sciences aviaires","Master recherche","sciences-vie-terre"),
-        p("ul-fds-master-phys","Master recherche – Physique : énergie et matériaux","Master recherche","sciences-physiques")
+        p("ul-fds-master-phys","Master recherche – Physique : énergie et matériaux","Master recherche","sciences-physiques"),
+        p("ul-fds-master-prof-sv","Master professionnel – Sciences de la vie","Master professionnel","sciences-vie-terre"),
+        p("ul-fds-master-algebre","Master recherche – Algèbre et géométrie","Master recherche","sciences-physiques"),
+        p("ul-fds-master-proba","Master recherche – Analyse fonctionnelle, probabilités et statistique","Master recherche","sciences-physiques"),
+        p("ul-fds-master-biodiversite","Master recherche – Biodiversité végétale et écosystèmes tropicaux","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-bioenergie","Master recherche – Bioénergie, biocarburant et technologie de l'hydrogène vert","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-plantes","Master recherche – Plantes, biotechnologie et biosûreté","Master recherche","sciences-vie-terre"),
+        p("ul-fds-master-technologie-eau","Master professionnel – Technologie, eau et environnement","Master professionnel","sciences-vie-terre")
       ]},
       {id:"ul-flla",code:"FLLA",name:"Faculté des Lettres, Langues et Arts",fieldId:"lettres-langues",components:["Département d'Allemand","Département d'Anglais","Département des Études ibériques","Département des Lettres modernes","Département des Sciences du langage"],programs:[
         p("ul-flla-allemand","Licence fondamentale – Allemand","Licence fondamentale","lettres-langues",{"Semestre 1":[u("ALL102","Lire et écrire l'allemand : compétences de base",2),u("ALL105","Grammaire : construction de phrase et déclinaison",4),u("ALL110","Laboratoire de langue : prononciation des voyelles",2),u("ALL111","Expression orale : exposés et débats",2),u("ALL115","Expression écrite : correspondance",2),u("ALL120","Version : la vie sociale en Allemagne",3),u("ALL121","Thème : vie scolaire",3),u("ALL125","Histoire de la littérature allemande",3),u("ALL130","Civilisation allemande : aperçu général",3),u("FRA100F","Français : écouter et parler",2),u("LNG100E","Initiation à la linguistique générale",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1"),
@@ -232,7 +251,11 @@ export const togoAcademicCatalog = {
       ]},
       {id:"ul-isica",code:"ISICA",name:"Institut des Sciences de l'Information, de la Communication et des Arts",fieldId:"lettres-langues",components:["Journalisme","Communication des organisations"],programs:[
         p("ul-isica-journalisme","Licence professionnelle – Journalisme","Licence professionnelle","lettres-langues"),
-        p("ul-isica-communication","Licence professionnelle – Communication des organisations","Licence professionnelle","lettres-langues")
+        p("ul-isica-communication","Licence professionnelle – Communication des organisations","Licence professionnelle","lettres-langues"),
+        p("ul-isica-publicite","Licence professionnelle – Publicité et arts graphiques","Licence professionnelle","arts-design",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=32"),
+        p("ul-isica-master-com","Master professionnel – Communication des organisations : stratégie et conseil","Master professionnel","lettres-langues"),
+        p("ul-isica-master-journalisme","Master professionnel – Journalisme et technologies numériques","Master professionnel","lettres-langues"),
+        p("ul-isica-master-info","Master professionnel – Stratégie et management de l'information","Master professionnel","lettres-langues")
       ]},
       {id:"ul-injs",code:"INJS",name:"Institut National de la Jeunesse et des Sports",fieldId:"education",components:["Éducation et motricité","Développement communautaire"],programs:[
         p("ul-injs-motricite","Licence professionnelle – Éducation et motricité","Licence professionnelle","education"),
@@ -263,6 +286,10 @@ export const togoAcademicCatalog = {
         p("ul-estba-nutrition2","Licence professionnelle – Nutrition humaine et diététique","Licence professionnelle","sante-medecine"),
         p("ul-estba-analyse-aliments","Licence professionnelle – Analyse et contrôle des aliments","Licence professionnelle","sciences-vie-terre"),
         p("ul-estba-master-biomed","Master professionnel – Analyses biomédicales","Master professionnel","sante-medecine"),
+        p("ul-estba-master-alimentaire","Master professionnel – Technologie alimentaire","Master professionnel","sciences-vie-terre"),
+        p("ul-estba-master-biomedical","Master professionnel – Technologie biomédicale","Master professionnel","sante-medecine"),
+        p("ul-estba-master-eau","Master professionnel – Technologie, eau et environnement","Master professionnel","sciences-vie-terre"),
+        p("ul-estba-master-plantes","Master recherche – Plantes, biotechnologie et biosûreté","Master recherche","sciences-vie-terre"),
         p("ul-estba-biotech","Master – Biotechnologie microbienne et cellulaire","Master","sciences-vie-terre")
       ]},
       {id:"ul-eam",code:"EAM",name:"École des Assistants Médicaux",fieldId:"sante-medecine",components:["Anesthésie-réanimation","Santé mentale","Hygiène alimentaire et management de la qualité","Gynécologie-obstétrique et néonatologie","Imagerie médicale","Instrumentation chirurgicale"],programs:[
@@ -307,7 +334,7 @@ export const togoAcademicCatalog = {
   "Université de Kara": {
     year:"2026-2027",
     sourceUrl:"https://univkara.tg/offres-de-formation/",
-    coverageNote:"Le portail public confirme les parcours et leur grade. Les UE détaillées par semestre ne sont pas reproduites ici lorsqu'elles ne figurent pas dans les fiches consultées.",
+    coverageNote:"Catalogue de 106 parcours académiques par établissement, complété par les 13 certificats listés séparément par l’Université de Kara. Les UE détaillées ne sont reprises que lorsqu’une fiche publique les documente.",
     faculties:[
       {id:"uk-flesh",code:"FLESH",name:"Faculté des Lettres et des Sciences Humaines",fieldId:"sciences-humaines",components:["Lettres modernes","Études anglophones","Sciences du langage","Géographie","Histoire","Philosophie","Sociologie"],programs:[
         p("uk-flesh-angl","Licence fondamentale – Études anglophones","Licence fondamentale","lettres-langues"),
@@ -432,6 +459,21 @@ export const togoAcademicCatalog = {
         p("uk-enp-hydro","Licence professionnelle – Hydrologie","Licence professionnelle","ingenierie"),
         p("uk-enp-civil","Cycle ingénieur – Génie civil","Cycle ingénieur","ingenierie"),
         p("uk-enp-energie","Cycle ingénieur – Génie énergétique","Cycle ingénieur","ingenierie")
+      ]},
+      {id:"uk-certifications",code:"CERTIFICATIONS",name:"Programmes de certifications de l'Université de Kara",fieldId:"education",components:["Sciences et technologies","Sciences juridiques et politiques","Sciences économiques et gestion","Sciences de l'Homme et de la Société","Sciences de l'éducation"],programs:[
+        p("uk-cert-topographie","Certificat – Topographie","Certificat","ingenierie"),
+        p("uk-cert-action-humanitaire","Certificat – Action humanitaire","Certificat","sciences-humaines"),
+        p("uk-cert-etudes-juridiques","Certificat – Aptitude aux études juridiques","Certificat","droit-sciences-politiques"),
+        p("uk-cert-suivi-enfant","Certificat – Suivi-évaluation centré sur l'enfant (FOAD)","Certificat","education"),
+        p("uk-cert-volontariat","Certificat – Management du volontariat (FOAD)","Certificat","sciences-humaines"),
+        p("uk-cert-pedagogie","Certificat – Pédagogie universitaire (FOAD)","Certificat","education"),
+        p("uk-cert-administration","Certificat – Administration universitaire (FOAD)","Certificat","education"),
+        p("uk-cert-allemand","Certificat – Psychopédagogie et didactique de l'allemand","Certificat","education"),
+        p("uk-cert-ang-fr","Certificat – Psychopédagogie et didactique anglais-français","Certificat","education"),
+        p("uk-cert-hg-fr","Certificat – Psychopédagogie et didactique histoire-géographie/français","Certificat","education"),
+        p("uk-cert-philo","Certificat – Psychopédagogie et didactique de la philosophie","Certificat","education"),
+        p("uk-cert-pc-maths","Certificat – Psychopédagogie et didactique physique-chimie/mathématiques","Certificat","education"),
+        p("uk-cert-svt-pc","Certificat – Psychopédagogie et didactique SVT/physique-chimie","Certificat","education")
       ]}
     ]
   }
