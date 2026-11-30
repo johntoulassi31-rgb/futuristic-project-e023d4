@@ -212,9 +212,7 @@ export const togoAcademicCatalog = {
         p("ul-fss-master-onehealth","Master recherche – One Health (une seule santé)","Master recherche","sante-medecine"),
         p("ul-fss-master-pharma","Master recherche – Pharmacie","Master recherche","sante-medecine"),
         p("ul-fss-du-catastrophe","Diplôme universitaire – Médecine de catastrophe","Diplôme universitaire","sante-medecine"),
-        p("ul-estba-analyses","Licence professionnelle – Analyses médicales et biologiques","Licence professionnelle","sante-medecine"),
-        p("ul-estba-nutrition","Licence professionnelle – Nutrition humaine et diététique","Licence professionnelle","sante-medecine")
-      ]},
+                      ]},
       {id:"ul-inse",code:"INSE",name:"Institut National des Sciences de l'Éducation",fieldId:"education",components:["Sciences de l'éducation","Formation des enseignants"],programs:[
         p("ul-inse-education","Licence fondamentale – Sciences de l'Éducation","Licence fondamentale","education"),
         p("ul-inse-anglais","Licence professionnelle – Enseignement de l'anglais","Licence professionnelle","education"),
@@ -239,7 +237,7 @@ export const togoAcademicCatalog = {
       {id:"ul-esa",code:"ESA",name:"École Supérieure d'Agronomie",fieldId:"agronomie",components:["Agroéconomie","Production et ressources agricoles","Environnement"],programs:[
         p("ul-esa-agroeco","Licence / parcours d'agroéconomie","Licence","agronomie"),
         p("ul-esa-environnement","Parcours de génie de l'environnement","Master","agronomie"),
-        p("ul-esa-phytotech","Licence professionnelle – Phytotechnie générale","Licence professionnelle","agronomie","https://paul.univ-lome.tg/parcours/offre?id_parcours=9"),
+        p("ul-esa-phytotech","Licence professionnelle – Phytotechnie générale","Licence professionnelle","agronomie",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=9"),
         p("ul-esa-socioeco","Licence professionnelle – Socio-économie rurale","Licence professionnelle","agronomie"),
         p("ul-esa-zootech","Licence professionnelle – Zootechnie","Licence professionnelle","agronomie"),
         p("ul-esa-master-agrobio","Master professionnel – Agrobioingénieur","Master professionnel","agronomie"),
@@ -264,17 +262,17 @@ export const togoAcademicCatalog = {
         p("ul-estba-biotech","Master – Biotechnologie microbienne et cellulaire","Master","sciences-vie-terre")
       ]},
       {id:"ul-eam",code:"EAM",name:"École des Assistants Médicaux",fieldId:"sante-medecine",components:["Anesthésie-réanimation","Santé mentale","Hygiène alimentaire et management de la qualité","Gynécologie-obstétrique et néonatologie","Imagerie médicale","Instrumentation chirurgicale"],programs:[
-        p("ul-eam-anesthesie","Master professionnel – Anesthésie-réanimation","Master professionnel","sante-medecine","https://paul.univ-lome.tg/parcours/offre?id_parcours=152"),
+        p("ul-eam-anesthesie","Master professionnel – Anesthésie-réanimation","Master professionnel","sante-medecine",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=152"),
         p("ul-eam-cadres","Master professionnel – Cadres administratifs des soins de santé","Master professionnel","sante-medecine"),
         p("ul-eam-eau","Master professionnel – Eau et assainissement","Master professionnel","sante-medecine"),
         p("ul-eam-gyneco","Master professionnel – Gynécologie-obstétrique et néonatologie","Master professionnel","sante-medecine"),
-        p("ul-eam-hygiene","Master professionnel – Hygiène alimentaire et management de la qualité","Master professionnel","sante-medecine","https://paul.univ-lome.tg/parcours/offre?id_parcours=106"),
+        p("ul-eam-hygiene","Master professionnel – Hygiène alimentaire et management de la qualité","Master professionnel","sante-medecine",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=106"),
         p("ul-eam-instrumentation","Master professionnel – Instrumentation chirurgicale des blocs opératoires","Master professionnel","sante-medecine"),
         p("ul-eam-odonto","Master professionnel – Odonto-stomatologie","Master professionnel","sante-medecine"),
         p("ul-eam-ophtalmo","Master professionnel – Ophtalmologie clinique et exploration de la vision","Master professionnel","sante-medecine"),
         p("ul-eam-orl","Master professionnel – Oto-rhino-laryngologie","Master professionnel","sante-medecine"),
         p("ul-eam-radio","Master professionnel – Radiologie et imagerie médicale","Master professionnel","sante-medecine"),
-        p("ul-eam-mental","Master professionnel – Santé mentale","Master professionnel","sante-medecine","https://paul.univ-lome.tg/parcours/offre?id_parcours=158")
+        p("ul-eam-mental","Master professionnel – Santé mentale","Master professionnel","sante-medecine",null,"https://paul.univ-lome.tg/parcours/offre?id_parcours=158")
       ]},
       {id:"ul-i2m",code:"I2M",name:"Institut des Métiers de la Mer",fieldId:"gestion-marketing",components:["Transit, douanes et consignation","Manutention","Management logistique","Transport maritime"],programs:[
         p("ul-i2m-transit","Licence professionnelle – Transit-Consignation-Armement","Licence professionnelle","gestion-marketing",{"Semestre 1":[u("ANG1130","Maritime English 1",2,"Transversale"),u("CPT1130","Comptabilité générale",2),u("DRP1130","Institutions internationales maritimes",2,"Complémentaire"),u("DRP1132","Introduction générale au statut des gens de mer",2,"Spécialité"),u("DRV1130","Introduction générale au droit",2,"Complémentaire"),u("ECO1130","Introduction générale à l'économie",2),u("ECO1131","Transit-Douanes",3,"Spécialité"),u("ECO1133","Tarification et évaluation",2)]},"https://paul.univ-lome.tg/parcours/offre?id_parcours=1062"),
@@ -289,6 +287,19 @@ export const togoAcademicCatalog = {
       ]},
       {id:"ul-ci2l",code:"CI2L",name:"Centre International de Langues de Lomé",fieldId:"lettres-langues",components:["Interprétation de conférence","Anglais-français-anglais"],programs:[
         p("ul-ci2l-conference","Master professionnel – Interprétation de conférence anglais-français-anglais","Master professionnel","lettres-langues")
+      ]},
+      {id:"ul-epl",code:"EPL",name:"École Polytechnique de Lomé",fieldId:"ingenierie",components:["Génie du logiciel","Maintenance et réseaux informatiques","Génie électrique","Génie civil","Génie mécanique"],programs:[
+        p("ul-epl-logiciel","Licence professionnelle – Génie du logiciel","Licence professionnelle","informatique-numerique"),
+        p("ul-epl-maintenance","Licence professionnelle – Maintenance et réseaux informatiques","Licence professionnelle","informatique-numerique"),
+        p("ul-epl-electrique","Licence professionnelle – Génie électrique","Licence professionnelle","ingenierie"),
+        p("ul-epl-civil","Licence professionnelle – Génie civil","Licence professionnelle","ingenierie"),
+        p("ul-epl-mecanique","Licence professionnelle – Génie mécanique","Licence professionnelle","ingenierie")
+      ]},
+      {id:"ul-inse-masters",code:"INSE",name:"Institut National des Sciences de l'Éducation – Masters",fieldId:"education",components:["Psychologie de l'éducation et de la formation","Psychologie clinique et de la santé","Psychologie du travail et des organisations","Formation des enseignants du secondaire, deuxième cycle"],programs:[
+        p("ul-inse-master-psy-edu","Master professionnel – Psychologie de l'éducation et de la formation","Master professionnel","education"),
+        p("ul-inse-master-psy-sante","Master professionnel – Psychologie clinique et de la santé","Master professionnel","education"),
+        p("ul-inse-master-psy-travail","Master professionnel – Psychologie du travail et des organisations","Master professionnel","education"),
+        p("ul-inse-master-enseignants","Master professionnel – Formation des enseignants du secondaire, 2e cycle","Master professionnel","education")
       ]},
       {id:"ul-confucius",code:"CONFUCIUS",name:"Institut Confucius – Langue et Culture Chinoises",fieldId:"lettres-langues",components:["Langue chinoise","Traduction et interprétation français-chinois-français"],programs:[
         p("ul-confucius-traduction","Licence professionnelle – Interprétariat-traduction français-chinois-français","Licence professionnelle","lettres-langues")
