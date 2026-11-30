@@ -55,7 +55,8 @@ Deno.serve(async req => {
     const owner=user.id;
     const {data:learningProfileData}=await admin.from("learning_spaces").select("profile").eq("user_id",owner).maybeSingle();
     const savedLearningProfile=learningProfileData?.profile||{};
-    const academicContext={country:profile.country||"TG",institution:profile.custom_institution||profile.institution||"Université de Lomé",field:profile.field||"Non précisée",faculty:savedLearningProfile.facultyName||"Non précisée",program:savedLearningProfile.programName||"Non précisée",programGrade:savedLearningProfile.programGrade||"Non précisé",level:profile.level||"Non précisé",role:profile.role||"student"};
+    const academicUnits=Array.isArray(savedLearningProfile.programUnits)?savedLearningProfile.programUnits.slice(0,60).map(unit=>({semester:String(unit.semester||"").slice(0,40),code:String(unit.code||"").slice(0,40),title:String(unit.title||"").slice(0,180),credits:Number.isFinite(Number(unit.credits))?Math.max(0,Math.min(60,Number(unit.credits))):null,nature:String(unit.nature||"").slice(0,40)})).filter(unit=>unit.title):[];
+    const academicContext={country:profile.country||"TG",institution:profile.custom_institution||profile.institution||"Université de Lomé",field:profile.field||"Non précisée",faculty:savedLearningProfile.facultyName||"Non précisée",program:savedLearningProfile.programName||"Non précisée",programGrade:savedLearningProfile.programGrade||"Non précisé",programCurriculumStatus:savedLearningProfile.programCurriculumStatus||"not_in_catalog",programSourceUrl:savedLearningProfile.programSourceUrl||null,programUnits:academicUnits,level:profile.level||"Non précisé",role:profile.role||"student"};
 
     if (path==="/api/projects" && method==="GET") {
       const {data,error}=await admin.from("projects").select("*").eq("owner",owner).order("created_at",{ascending:false}).limit(100);
@@ -93,11 +94,15 @@ Deno.serve(async req => {
       const levels=["bts","bts-dut","licence-1","licence-2","licence-3","master-1","master-2","doctorat","formation-pro","formation-professionnelle","enseignant"];
       if(!allowedCountries.includes(body.country)||!fields.includes(body.field)||!levels.includes(body.level)||typeof body.institution!=="string"||!body.institution.trim()||body.institution.length>180)return json({error:"Vérifiez le pays, l'établissement, la filière et le niveau."},400);
       const optionalText=value=>typeof value==="string"?value.trim().slice(0,180):"";
+      const compactText=(value,max=180)=>typeof value==="string"?value.trim().slice(0,max):"";
       const faculty=optionalText(body.faculty),facultyName=optionalText(body.facultyName),program=optionalText(body.program),programName=optionalText(body.programName),programGrade=optionalText(body.programGrade);
       const customInstitution=optionalText(body.customInstitution);
+      const programCurriculumStatus=["official_units","official_path_only","not_in_catalog"].includes(body.programCurriculumStatus)?body.programCurriculumStatus:"not_in_catalog";
+      const programSourceUrl=typeof body.programSourceUrl==="string"&&/^https:\/\/(?:paul\.univ-lome\.tg|univkara\.tg|ucao-uut\.tg|univ-lome\.tg)\//i.test(body.programSourceUrl)?body.programSourceUrl.slice(0,300):null;
+      const programUnits=Array.isArray(body.programUnits)?body.programUnits.slice(0,60).map(unit=>({semester:compactText(unit?.semester,40),code:compactText(unit?.code,40),title:compactText(unit?.title,180),credits:typeof unit?.credits==="number"&&Number.isFinite(unit.credits)?Math.max(0,Math.min(60,unit.credits)):null,nature:compactText(unit?.nature,40)})).filter(unit=>unit.title):[];
       const profileUpdate={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,custom_institution:customInstitution||null,updated_at:new Date().toISOString()};
       const {error}=await admin.from("profiles").update(profileUpdate).eq("id",owner);if(error)throw error;
-      const nextProfile={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,role:profile.role,faculty,facultyName,program,programName,programGrade,...(customInstitution?{customInstitution}: {})};
+      const nextProfile={country:body.country,institution:body.institution.trim(),field:body.field,level:body.level,role:profile.role,faculty,facultyName,program,programName,programGrade,programCurriculumStatus,programSourceUrl,programUnits,...(customInstitution?{customInstitution}: {})};
       const {data,error:spaceError}=await admin.from("learning_spaces").upsert({user_id:owner,profile:nextProfile},{onConflict:"user_id"}).select("*").single();if(spaceError)throw spaceError;
       return json({...data,owner,profile:nextProfile});
     }
